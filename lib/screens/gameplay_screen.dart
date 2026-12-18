@@ -1000,12 +1000,15 @@ class _GameplayScreenState extends State<GameplayScreen>
                             ),
                           ),
 
-                        // Layered Cluttered Office Sprites (sorted bottom layer -> top layer)
+                        // Layered Cluttered Office Sprites (surface-contoured, gravity-locked, grounded contact shadows)
                         ..._items.where((i) => i.state == PlacedItemState.inRoom).map((item) {
                           final def = OfficeCatalog.items[item.itemId]!;
                           final sz = itemBasePx * item.scale;
                           final left = item.normX * cw - sz * 0.5;
-                          final top = item.normY * ch - sz * 0.5;
+                          // Anchor upright objects by their bottom footprint so they plant solidly on desks/floors!
+                          final top = def.isUpright
+                              ? (item.normY * ch - sz * 0.66)
+                              : (item.normY * ch - sz * 0.52);
                           final isHinted = _hintedUid == item.uid;
                           final wiggleEnd = _wiggleEndMs[item.uid];
                           double wiggleDx = 0;
@@ -1023,30 +1026,35 @@ class _GameplayScreenState extends State<GameplayScreen>
                             child: GestureDetector(
                               behavior: HitTestBehavior.translucent,
                               onTap: () => _onRoomItemTap(item),
-                              child: Transform.rotate(
-                                angle: item.rotationDeg * math.pi / 180.0,
-                                child: Stack(
-                                  alignment: Alignment.center,
-                                  clipBehavior: Clip.none,
-                                  children: [
-                                    // Soft 2.5D ambient drop shadow under layered sprite
-                                    Transform.translate(
-                                      offset: const Offset(2.5, 4.5),
-                                      child: ColorFiltered(
-                                        colorFilter: ColorFilter.mode(
-                                          Colors.black.withValues(alpha: 0.22),
-                                          BlendMode.srcIn,
+                              child: Stack(
+                                alignment: Alignment.center,
+                                clipBehavior: Clip.none,
+                                children: [
+                                  // Grounded warm elliptical ambient-occlusion contact shadow directly under base
+                                  Positioned(
+                                    bottom: sz * 0.03,
+                                    width: sz * def.shadowWidthFactor,
+                                    height: sz * 0.22,
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.all(
+                                          Radius.elliptical(sz * 0.5, sz * 0.14),
                                         ),
-                                        child: Image.asset(
-                                          def.assetPath,
-                                          width: sz,
-                                          height: sz,
-                                          fit: BoxFit.contain,
+                                        gradient: RadialGradient(
+                                          colors: [
+                                            const Color(0xFF4D2B14).withValues(alpha: 0.38),
+                                            const Color(0xFF4D2B14).withValues(alpha: 0.15),
+                                            const Color(0xFF4D2B14).withValues(alpha: 0.0),
+                                          ],
+                                          stops: const [0.0, 0.58, 1.0],
                                         ),
                                       ),
                                     ),
-                                    // Crisp illustrated office prop
-                                    Container(
+                                  ),
+                                  // Gravity-locked sprite (0 deg upright for standing props; subtle desk contour tilt for flat items)
+                                  Transform.rotate(
+                                    angle: item.rotationDeg * math.pi / 180.0,
+                                    child: Container(
                                       key: _itemKeys[item.uid],
                                       child: Image.asset(
                                         def.assetPath,
@@ -1055,21 +1063,41 @@ class _GameplayScreenState extends State<GameplayScreen>
                                         fit: BoxFit.contain,
                                       ),
                                     ),
-                                    // Golden Hint Beacon Ring
-                                    if (isHinted)
-                                      _HintBeaconRing(size: sz * 1.15),
+                                  ),
+                                  // Golden Hint Beacon Ring
+                                  if (isHinted)
+                                    _HintBeaconRing(size: sz * 1.15),
+                                ],
+                              ),
+                            ),
+                          );
+                        }),
+
+                        // Unified warm diagonal sunlight wash across BOTH room and items so lighting integrates seamlessly
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topRight,
+                                  end: Alignment.bottomLeft,
+                                  colors: [
+                                    const Color(0xFFFFF4D6).withValues(alpha: 0.13),
+                                    const Color(0xFFFFE7B8).withValues(alpha: 0.04),
+                                    const Color(0xFF5A371E).withValues(alpha: 0.05),
                                   ],
+                                  stops: const [0.0, 0.48, 1.0],
                                 ),
                               ),
                             ),
-                        );
-                      }),
-                    ],
-                  );
-                },
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
               ),
             ),
-          ),
 
           // 2. Top HUD: Level label, Settings gear, 3 Baskets Row, 7-Slot Holding Tray
           Positioned(

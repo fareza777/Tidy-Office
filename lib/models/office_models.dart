@@ -1,5 +1,31 @@
 import 'dart:ui';
 
+enum SurfaceKind {
+  deskTop,
+  lowTable,
+  rugFloor,
+}
+
+enum SurfacePreference {
+  deskPreferred,
+  floorPreferred,
+  anySurface,
+}
+
+class SurfaceSlot {
+  final double x;
+  final double y;
+  final SurfaceKind kind;
+  final double flatTiltDeg;
+
+  const SurfaceSlot(
+    this.x,
+    this.y,
+    this.kind, {
+    this.flatTiltDeg = 0.0,
+  });
+}
+
 class OfficeItemDef {
   final String id;
   final String name;
@@ -7,6 +33,9 @@ class OfficeItemDef {
   final String categoryLabel;
   final String assetPath;
   final double baseScale;
+  final bool isUpright;
+  final SurfacePreference surfacePref;
+  final double shadowWidthFactor;
 
   const OfficeItemDef({
     required this.id,
@@ -15,6 +44,9 @@ class OfficeItemDef {
     required this.categoryLabel,
     required this.assetPath,
     this.baseScale = 1.0,
+    this.isUpright = true,
+    this.surfacePref = SurfacePreference.anySurface,
+    this.shadowWidthFactor = 0.72,
   });
 }
 
@@ -112,7 +144,7 @@ class OfficeLevelDef {
   final String departmentTag;
   final String description;
   final String roomAsset;
-  final List<RoomZone> zones;
+  final List<SurfaceSlot> slots;
   final List<BasketBlueprint> baskets;
   final int seed;
   final int coinReward;
@@ -123,7 +155,7 @@ class OfficeLevelDef {
     required this.departmentTag,
     required this.description,
     required this.roomAsset,
-    required this.zones,
+    required this.slots,
     required this.baskets,
     required this.seed,
     required this.coinReward,

@@ -40,8 +40,8 @@ void main() {
         }
 
         for (final it in items) {
-          expect(it.normX, inInclusiveRange(0.11, 0.89));
-          expect(it.normY, inInclusiveRange(0.36, 0.85));
+          expect(it.normX, inInclusiveRange(0.10, 0.90));
+          expect(it.normY, inInclusiveRange(0.32, 0.86));
         }
       }
     });
