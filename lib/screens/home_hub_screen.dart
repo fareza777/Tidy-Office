@@ -1256,11 +1256,12 @@ class _HomeHubScreenState extends State<HomeHubScreen>
             const SizedBox(height: 12),
 
             // Audio & Haptics Card (Strictly Non-Musical Tactile SFX & Window Rain Ambient)
-            Container(
-              decoration: BoxDecoration(
-                color: palette.cardBg,
+            Material(
+              color: palette.cardBg,
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: palette.cardBorder, width: 1.8),
+                side: BorderSide(color: palette.cardBorder, width: 1.8),
               ),
               child: Column(
                 children: [
@@ -1300,11 +1301,12 @@ class _HomeHubScreenState extends State<HomeHubScreen>
             const SizedBox(height: 12),
 
             // Community & Info Actions (Rate, Share, Onboarding, About)
-            Container(
-              decoration: BoxDecoration(
-                color: palette.cardBg,
+            Material(
+              color: palette.cardBg,
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: palette.cardBorder, width: 1.8),
+                side: BorderSide(color: palette.cardBorder, width: 1.8),
               ),
               child: Column(
                 children: [

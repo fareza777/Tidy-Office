@@ -107,7 +107,19 @@ class TidyPalette {
 }
 
 class TidyTextStyles {
+  /// Used only by headless screenshot tests to bind local TTF fonts without HTTP.
+  static bool useTestFont = false;
+
   static TextStyle display(double size, {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    if (useTestFont) {
+      return TextStyle(
+        fontFamily: 'Fredoka',
+        fontSize: size,
+        fontWeight: weight,
+        color: color,
+        height: 1.12,
+      );
+    }
     return GoogleFonts.fredoka(
       fontSize: size,
       fontWeight: weight,
@@ -117,6 +129,15 @@ class TidyTextStyles {
   }
 
   static TextStyle body(double size, {Color color = const Color(0xFF2C2330), FontWeight weight = FontWeight.w600}) {
+    if (useTestFont) {
+      return TextStyle(
+        fontFamily: 'Nunito',
+        fontSize: size,
+        fontWeight: weight,
+        color: color,
+        height: 1.38,
+      );
+    }
     return GoogleFonts.nunito(
       fontSize: size,
       fontWeight: weight,
@@ -139,7 +160,10 @@ ThemeData buildAppTheme(AppThemeStyle style) {
       brightness: p.brightness,
       surface: p.cardBg,
     ),
-    textTheme: GoogleFonts.nunitoTextTheme(base.textTheme).apply(
+    textTheme: (TidyTextStyles.useTestFont
+            ? base.textTheme.apply(fontFamily: 'Nunito')
+            : GoogleFonts.nunitoTextTheme(base.textTheme))
+        .apply(
       bodyColor: p.textPrimary,
       displayColor: p.textPrimary,
     ),
