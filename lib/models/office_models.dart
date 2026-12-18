@@ -7,9 +7,10 @@ enum SurfaceKind {
 }
 
 enum SurfacePreference {
-  deskPreferred,
-  floorPreferred,
-  anySurface,
+  deskOnly,      // Mugs, donuts, keyboards, mice, lamps, staplers, clocks, succulents -> NEVER on floor!
+  floorOnly,     // Briefcases -> ALWAYS upright on rug/floor!
+  deskPreferred, // Laptops, notebooks, phones, badges -> prefers desk, can sit on rug
+  anySurface,    // Folders, clipboards, bottles, lunch bags, cables, headphones -> desk or rug
 }
 
 class SurfaceSlot {

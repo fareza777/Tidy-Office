@@ -13,7 +13,7 @@ void main() {
       for (final entry in OfficeCatalog.items.entries) {
         expect(entry.value.id, entry.key);
         expect(entry.value.assetPath.startsWith('assets/images/items/'), isTrue);
-        expect(entry.value.baseScale, inInclusiveRange(0.50, 1.15));
+        expect(entry.value.baseScale, inInclusiveRange(0.42, 1.20));
       }
     });
 

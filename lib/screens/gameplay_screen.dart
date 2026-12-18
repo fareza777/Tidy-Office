@@ -977,8 +977,9 @@ class _GameplayScreenState extends State<GameplayScreen>
                 builder: (context, constraints) {
                   final cw = constraints.maxWidth;
                   final ch = constraints.maxHeight;
-                  // Calibrated real-world office proportion base (tiny mug ~33px, laptop ~58px)
-                  final itemBasePx = cw * 0.135;
+                  // Realistic proportional base (~60px on 412px phone):
+                  // mouse ~26px, mug ~29px, donut ~31px, folder ~43px, laptop ~62px, briefcase ~71px!
+                  final itemBasePx = cw * 0.145;
 
                   return Stack(
                     clipBehavior: Clip.none,
@@ -1000,15 +1001,16 @@ class _GameplayScreenState extends State<GameplayScreen>
                             ),
                           ),
 
-                        // Layered Cluttered Office Sprites (surface-contoured, gravity-locked, grounded contact shadows)
+                        // Layered Cluttered Office Sprites (surface-contoured, true-to-life scale, 48px min touch hitbox)
                         ..._items.where((i) => i.state == PlacedItemState.inRoom).map((item) {
                           final def = OfficeCatalog.items[item.itemId]!;
                           final sz = itemBasePx * item.scale;
-                          final left = item.normX * cw - sz * 0.5;
-                          // Anchor upright objects by their bottom footprint so they plant solidly on desks/floors!
+                          final hitSz = math.max(sz, 46.0);
+                          final left = item.normX * cw - hitSz * 0.5;
+                          // Anchor upright objects solidly by their bottom base footprint
                           final top = def.isUpright
-                              ? (item.normY * ch - sz * 0.66)
-                              : (item.normY * ch - sz * 0.52);
+                              ? (item.normY * ch - hitSz * 0.5 - sz * 0.18)
+                              : (item.normY * ch - hitSz * 0.5);
                           final isHinted = _hintedUid == item.uid;
                           final wiggleEnd = _wiggleEndMs[item.uid];
                           double wiggleDx = 0;
@@ -1021,59 +1023,65 @@ class _GameplayScreenState extends State<GameplayScreen>
                             key: ValueKey(item.uid),
                             left: left + wiggleDx,
                             top: top,
-                            width: sz,
-                            height: sz,
+                            width: hitSz,
+                            height: hitSz,
                             child: GestureDetector(
                               behavior: HitTestBehavior.translucent,
                               onTap: () => _onRoomItemTap(item),
-                              child: Stack(
-                                alignment: Alignment.center,
-                                clipBehavior: Clip.none,
-                                children: [
-                                  // Grounded warm elliptical ambient-occlusion contact shadow directly under base
-                                  Positioned(
-                                    bottom: sz * 0.03,
-                                    width: sz * def.shadowWidthFactor,
-                                    height: sz * 0.22,
-                                    child: DecoratedBox(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.all(
-                                          Radius.elliptical(sz * 0.5, sz * 0.14),
-                                        ),
-                                        gradient: RadialGradient(
-                                          colors: [
-                                            const Color(0xFF4D2B14).withValues(alpha: 0.38),
-                                            const Color(0xFF4D2B14).withValues(alpha: 0.15),
-                                            const Color(0xFF4D2B14).withValues(alpha: 0.0),
-                                          ],
-                                          stops: const [0.0, 0.58, 1.0],
+                              child: Center(
+                                child: SizedBox(
+                                  width: sz,
+                                  height: sz,
+                                  child: Stack(
+                                    alignment: Alignment.center,
+                                    clipBehavior: Clip.none,
+                                    children: [
+                                      // Tight grounded warm-espresso elliptical contact shadow under base
+                                      Positioned(
+                                        bottom: sz * 0.04,
+                                        width: sz * def.shadowWidthFactor,
+                                        height: sz * 0.19,
+                                        child: DecoratedBox(
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.all(
+                                              Radius.elliptical(sz * 0.5, sz * 0.13),
+                                            ),
+                                            gradient: RadialGradient(
+                                              colors: [
+                                                const Color(0xFF3D1D0A).withValues(alpha: 0.44),
+                                                const Color(0xFF3D1D0A).withValues(alpha: 0.18),
+                                                const Color(0xFF3D1D0A).withValues(alpha: 0.0),
+                                              ],
+                                              stops: const [0.0, 0.55, 1.0],
+                                            ),
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  ),
-                                  // Gravity-locked sprite (0 deg upright for standing props; subtle desk contour tilt for flat items)
-                                  Transform.rotate(
-                                    angle: item.rotationDeg * math.pi / 180.0,
-                                    child: Container(
-                                      key: _itemKeys[item.uid],
-                                      child: Image.asset(
-                                        def.assetPath,
-                                        width: sz,
-                                        height: sz,
-                                        fit: BoxFit.contain,
+                                      // Gravity-locked sprite
+                                      Transform.rotate(
+                                        angle: item.rotationDeg * math.pi / 180.0,
+                                        child: Container(
+                                          key: _itemKeys[item.uid],
+                                          child: Image.asset(
+                                            def.assetPath,
+                                            width: sz,
+                                            height: sz,
+                                            fit: BoxFit.contain,
+                                          ),
+                                        ),
                                       ),
-                                    ),
+                                      // Golden Hint Beacon Ring
+                                      if (isHinted)
+                                        _HintBeaconRing(size: math.max(sz * 1.25, 42.0)),
+                                    ],
                                   ),
-                                  // Golden Hint Beacon Ring
-                                  if (isHinted)
-                                    _HintBeaconRing(size: sz * 1.15),
-                                ],
+                                ),
                               ),
                             ),
                           );
                         }),
 
-                        // Unified warm diagonal sunlight wash across BOTH room and items so lighting integrates seamlessly
+                        // Unified warm sunlit daylight wash across BOTH room and items
                         Positioned.fill(
                           child: IgnorePointer(
                             child: DecoratedBox(
@@ -1082,11 +1090,11 @@ class _GameplayScreenState extends State<GameplayScreen>
                                   begin: Alignment.topRight,
                                   end: Alignment.bottomLeft,
                                   colors: [
-                                    const Color(0xFFFFF4D6).withValues(alpha: 0.13),
-                                    const Color(0xFFFFE7B8).withValues(alpha: 0.04),
-                                    const Color(0xFF5A371E).withValues(alpha: 0.05),
+                                    const Color(0xFFFFF1CE).withValues(alpha: 0.10),
+                                    const Color(0xFFFFE4AE).withValues(alpha: 0.03),
+                                    const Color(0xFF4A2810).withValues(alpha: 0.05),
                                   ],
-                                  stops: const [0.0, 0.48, 1.0],
+                                  stops: const [0.0, 0.50, 1.0],
                                 ),
                               ),
                             ),

@@ -1,7 +1,7 @@
 name: tidy_office
 description: "Tidy Office - Cozy isometric office sorting and decluttering puzzle game by F7 Developer."
 publish_to: 'none'
-version: 1.0.2+3
+version: 1.0.3+4
 
 environment:
   sdk: ^3.12.2

@@ -2,8 +2,9 @@ import 'dart:math';
 import '../models/office_models.dart';
 
 class OfficeCatalog {
-  /// 83 color-harmonized office item sprites with real-world proportions,
-  /// gravity-locked upright flags, and natural surface preferences.
+  /// 83 warm room-matched office sprites with TRUE-TO-LIFE 2.7x scale ratios
+  /// (tiny mouse 0.44 / mug 0.48 / donut 0.52 -> folder 0.72 -> laptop 1.04 -> briefcase 1.18)
+  /// and strict real-world surface rules (no donuts/mugs/keyboards/lamps on the floor!).
   static const Map<String, OfficeItemDef> items = {
     // --- FOLDERS & FILES (flat-lying on desks or rug/floor) ---
     'folder': OfficeItemDef(
@@ -12,10 +13,10 @@ class OfficeCatalog {
       categoryKey: 'folders',
       categoryLabel: 'Folders',
       assetPath: 'assets/images/items/folder.png',
-      baseScale: 0.78,
+      baseScale: 0.72,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.78,
+      shadowWidthFactor: 0.76,
     ),
     'folder_mint': OfficeItemDef(
       id: 'folder_mint',
@@ -23,10 +24,10 @@ class OfficeCatalog {
       categoryKey: 'folders',
       categoryLabel: 'Folders',
       assetPath: 'assets/images/items/folder_mint.png',
-      baseScale: 0.78,
+      baseScale: 0.72,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.78,
+      shadowWidthFactor: 0.76,
     ),
     'folder_coral': OfficeItemDef(
       id: 'folder_coral',
@@ -34,10 +35,10 @@ class OfficeCatalog {
       categoryKey: 'folders',
       categoryLabel: 'Folders',
       assetPath: 'assets/images/items/folder_coral.png',
-      baseScale: 0.78,
+      baseScale: 0.72,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.78,
+      shadowWidthFactor: 0.76,
     ),
     'folder_sky': OfficeItemDef(
       id: 'folder_sky',
@@ -45,10 +46,10 @@ class OfficeCatalog {
       categoryKey: 'folders',
       categoryLabel: 'Folders',
       assetPath: 'assets/images/items/folder_sky.png',
-      baseScale: 0.78,
+      baseScale: 0.72,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.78,
+      shadowWidthFactor: 0.76,
     ),
     'folder_lavender': OfficeItemDef(
       id: 'folder_lavender',
@@ -56,20 +57,20 @@ class OfficeCatalog {
       categoryKey: 'folders',
       categoryLabel: 'Folders',
       assetPath: 'assets/images/items/folder_lavender.png',
-      baseScale: 0.78,
+      baseScale: 0.72,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.78,
+      shadowWidthFactor: 0.76,
     ),
 
-    // --- NOTEBOOKS (flat-lying) ---
+    // --- NOTEBOOKS ---
     'notebook': OfficeItemDef(
       id: 'notebook',
       name: 'Blue Spiral Notebook',
       categoryKey: 'notebooks',
       categoryLabel: 'Notebooks',
       assetPath: 'assets/images/items/notebook.png',
-      baseScale: 0.74,
+      baseScale: 0.68,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
       shadowWidthFactor: 0.76,
@@ -80,7 +81,7 @@ class OfficeCatalog {
       categoryKey: 'notebooks',
       categoryLabel: 'Notebooks',
       assetPath: 'assets/images/items/notebook_coral.png',
-      baseScale: 0.74,
+      baseScale: 0.68,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
       shadowWidthFactor: 0.76,
@@ -91,7 +92,7 @@ class OfficeCatalog {
       categoryKey: 'notebooks',
       categoryLabel: 'Notebooks',
       assetPath: 'assets/images/items/notebook_sage.png',
-      baseScale: 0.74,
+      baseScale: 0.68,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
       shadowWidthFactor: 0.76,
@@ -102,7 +103,7 @@ class OfficeCatalog {
       categoryKey: 'notebooks',
       categoryLabel: 'Notebooks',
       assetPath: 'assets/images/items/notebook_mustard.png',
-      baseScale: 0.74,
+      baseScale: 0.68,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
       shadowWidthFactor: 0.76,
@@ -113,22 +114,22 @@ class OfficeCatalog {
       categoryKey: 'notebooks',
       categoryLabel: 'Notebooks',
       assetPath: 'assets/images/items/notebook_plum.png',
-      baseScale: 0.74,
+      baseScale: 0.68,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
       shadowWidthFactor: 0.76,
     ),
 
-    // --- STICKY NOTES (small flat-lying cubes) ---
+    // --- STICKY NOTES (strictly on desks/tables!) ---
     'sticky_notes': OfficeItemDef(
       id: 'sticky_notes',
       name: 'Yellow Sticky Notes',
       categoryKey: 'sticky_notes',
       categoryLabel: 'Sticky Notes',
       assetPath: 'assets/images/items/sticky_notes.png',
-      baseScale: 0.56,
+      baseScale: 0.46,
       isUpright: false,
-      surfacePref: SurfacePreference.deskPreferred,
+      surfacePref: SurfacePreference.deskOnly,
       shadowWidthFactor: 0.72,
     ),
     'sticky_pink': OfficeItemDef(
@@ -137,9 +138,9 @@ class OfficeCatalog {
       categoryKey: 'sticky_notes',
       categoryLabel: 'Sticky Notes',
       assetPath: 'assets/images/items/sticky_pink.png',
-      baseScale: 0.56,
+      baseScale: 0.46,
       isUpright: false,
-      surfacePref: SurfacePreference.deskPreferred,
+      surfacePref: SurfacePreference.deskOnly,
       shadowWidthFactor: 0.72,
     ),
     'sticky_mint': OfficeItemDef(
@@ -148,9 +149,9 @@ class OfficeCatalog {
       categoryKey: 'sticky_notes',
       categoryLabel: 'Sticky Notes',
       assetPath: 'assets/images/items/sticky_mint.png',
-      baseScale: 0.56,
+      baseScale: 0.46,
       isUpright: false,
-      surfacePref: SurfacePreference.deskPreferred,
+      surfacePref: SurfacePreference.deskOnly,
       shadowWidthFactor: 0.72,
     ),
     'sticky_blue': OfficeItemDef(
@@ -159,9 +160,9 @@ class OfficeCatalog {
       categoryKey: 'sticky_notes',
       categoryLabel: 'Sticky Notes',
       assetPath: 'assets/images/items/sticky_blue.png',
-      baseScale: 0.56,
+      baseScale: 0.46,
       isUpright: false,
-      surfacePref: SurfacePreference.deskPreferred,
+      surfacePref: SurfacePreference.deskOnly,
       shadowWidthFactor: 0.72,
     ),
 
@@ -172,9 +173,9 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/stapler.png',
-      baseScale: 0.60,
+      baseScale: 0.50,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
+      surfacePref: SurfacePreference.deskOnly,
       shadowWidthFactor: 0.74,
     ),
     'stapler_teal': OfficeItemDef(
@@ -183,9 +184,9 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/stapler_teal.png',
-      baseScale: 0.60,
+      baseScale: 0.50,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
+      surfacePref: SurfacePreference.deskOnly,
       shadowWidthFactor: 0.74,
     ),
     'stapler_mustard': OfficeItemDef(
@@ -194,9 +195,9 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/stapler_mustard.png',
-      baseScale: 0.60,
+      baseScale: 0.50,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
+      surfacePref: SurfacePreference.deskOnly,
       shadowWidthFactor: 0.74,
     ),
     'scissors': OfficeItemDef(
@@ -205,9 +206,9 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/scissors.png',
-      baseScale: 0.64,
+      baseScale: 0.56,
       isUpright: false,
-      surfacePref: SurfacePreference.anySurface,
+      surfacePref: SurfacePreference.deskPreferred,
       shadowWidthFactor: 0.68,
     ),
     'scissors_coral': OfficeItemDef(
@@ -216,9 +217,9 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/scissors_coral.png',
-      baseScale: 0.64,
+      baseScale: 0.56,
       isUpright: false,
-      surfacePref: SurfacePreference.anySurface,
+      surfacePref: SurfacePreference.deskPreferred,
       shadowWidthFactor: 0.68,
     ),
     'scissors_yellow': OfficeItemDef(
@@ -227,9 +228,9 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/scissors_yellow.png',
-      baseScale: 0.64,
+      baseScale: 0.56,
       isUpright: false,
-      surfacePref: SurfacePreference.anySurface,
+      surfacePref: SurfacePreference.deskPreferred,
       shadowWidthFactor: 0.68,
     ),
     'ruler_pencil': OfficeItemDef(
@@ -238,9 +239,9 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/ruler_pencil.png',
-      baseScale: 0.70,
+      baseScale: 0.64,
       isUpright: false,
-      surfacePref: SurfacePreference.anySurface,
+      surfacePref: SurfacePreference.deskPreferred,
       shadowWidthFactor: 0.70,
     ),
     'ruler_mint': OfficeItemDef(
@@ -249,9 +250,9 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/ruler_mint.png',
-      baseScale: 0.70,
+      baseScale: 0.64,
       isUpright: false,
-      surfacePref: SurfacePreference.anySurface,
+      surfacePref: SurfacePreference.deskPreferred,
       shadowWidthFactor: 0.70,
     ),
     'tape_dispenser': OfficeItemDef(
@@ -260,9 +261,9 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/tape_dispenser.png',
-      baseScale: 0.60,
+      baseScale: 0.50,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
+      surfacePref: SurfacePreference.deskOnly,
       shadowWidthFactor: 0.74,
     ),
     'tape_coral': OfficeItemDef(
@@ -271,9 +272,9 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/tape_coral.png',
-      baseScale: 0.60,
+      baseScale: 0.50,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
+      surfacePref: SurfacePreference.deskOnly,
       shadowWidthFactor: 0.74,
     ),
     'tape_sky': OfficeItemDef(
@@ -282,9 +283,9 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/tape_sky.png',
-      baseScale: 0.60,
+      baseScale: 0.50,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
+      surfacePref: SurfacePreference.deskOnly,
       shadowWidthFactor: 0.74,
     ),
     'pen_holder': OfficeItemDef(
@@ -293,10 +294,10 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/pen_holder.png',
-      baseScale: 0.64,
+      baseScale: 0.52,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.56,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.54,
     ),
     'pencup_sky': OfficeItemDef(
       id: 'pencup_sky',
@@ -304,10 +305,10 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/pencup_sky.png',
-      baseScale: 0.64,
+      baseScale: 0.52,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.56,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.54,
     ),
     'pencup_mint': OfficeItemDef(
       id: 'pencup_mint',
@@ -315,20 +316,20 @@ class OfficeCatalog {
       categoryKey: 'stationery',
       categoryLabel: 'Stationery',
       assetPath: 'assets/images/items/pencup_mint.png',
-      baseScale: 0.64,
+      baseScale: 0.52,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.56,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.54,
     ),
 
-    // --- PAPERWORK & MAIL (flat-lying) ---
+    // --- PAPERWORK & MAIL ---
     'clipboard': OfficeItemDef(
       id: 'clipboard',
       name: 'Oak Clipboard',
       categoryKey: 'paperwork',
       categoryLabel: 'Paperwork',
       assetPath: 'assets/images/items/clipboard.png',
-      baseScale: 0.80,
+      baseScale: 0.72,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
       shadowWidthFactor: 0.76,
@@ -339,7 +340,7 @@ class OfficeCatalog {
       categoryKey: 'paperwork',
       categoryLabel: 'Paperwork',
       assetPath: 'assets/images/items/clipboard_slate.png',
-      baseScale: 0.80,
+      baseScale: 0.72,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
       shadowWidthFactor: 0.76,
@@ -350,7 +351,7 @@ class OfficeCatalog {
       categoryKey: 'paperwork',
       categoryLabel: 'Paperwork',
       assetPath: 'assets/images/items/envelope.png',
-      baseScale: 0.70,
+      baseScale: 0.62,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
       shadowWidthFactor: 0.74,
@@ -361,20 +362,20 @@ class OfficeCatalog {
       categoryKey: 'paperwork',
       categoryLabel: 'Paperwork',
       assetPath: 'assets/images/items/envelope_blue.png',
-      baseScale: 0.70,
+      baseScale: 0.62,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
       shadowWidthFactor: 0.74,
     ),
 
-    // --- TECH & ELECTRONICS ---
+    // --- TECH & ELECTRONICS (true real-world ratio: mouse 0.44 vs keyboard 0.88 vs laptop 1.04!) ---
     'laptop': OfficeItemDef(
       id: 'laptop',
       name: 'Silver Work Laptop',
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/laptop.png',
-      baseScale: 0.98,
+      baseScale: 1.04,
       isUpright: true,
       surfacePref: SurfacePreference.deskPreferred,
       shadowWidthFactor: 0.84,
@@ -385,7 +386,7 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/laptop_gold.png',
-      baseScale: 0.98,
+      baseScale: 1.04,
       isUpright: true,
       surfacePref: SurfacePreference.deskPreferred,
       shadowWidthFactor: 0.84,
@@ -396,9 +397,9 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/keyboard.png',
-      baseScale: 0.86,
+      baseScale: 0.88,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
+      surfacePref: SurfacePreference.deskOnly,
       shadowWidthFactor: 0.84,
     ),
     'keyboard_coral': OfficeItemDef(
@@ -407,9 +408,9 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/keyboard_coral.png',
-      baseScale: 0.86,
+      baseScale: 0.88,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
+      surfacePref: SurfacePreference.deskOnly,
       shadowWidthFactor: 0.84,
     ),
     'mouse': OfficeItemDef(
@@ -418,10 +419,10 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/mouse.png',
-      baseScale: 0.52,
+      baseScale: 0.44,
       isUpright: false,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.72,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.70,
     ),
     'mouse_mint': OfficeItemDef(
       id: 'mouse_mint',
@@ -429,10 +430,10 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/mouse_mint.png',
-      baseScale: 0.52,
+      baseScale: 0.44,
       isUpright: false,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.72,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.70,
     ),
     'mouse_sky': OfficeItemDef(
       id: 'mouse_sky',
@@ -440,10 +441,10 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/mouse_sky.png',
-      baseScale: 0.52,
+      baseScale: 0.44,
       isUpright: false,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.72,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.70,
     ),
     'headphones': OfficeItemDef(
       id: 'headphones',
@@ -451,10 +452,10 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/headphones.png',
-      baseScale: 0.74,
+      baseScale: 0.70,
       isUpright: true,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.68,
+      shadowWidthFactor: 0.66,
     ),
     'headphones_coral': OfficeItemDef(
       id: 'headphones_coral',
@@ -462,10 +463,10 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/headphones_coral.png',
-      baseScale: 0.74,
+      baseScale: 0.70,
       isUpright: true,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.68,
+      shadowWidthFactor: 0.66,
     ),
     'headphones_mint': OfficeItemDef(
       id: 'headphones_mint',
@@ -473,10 +474,10 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/headphones_mint.png',
-      baseScale: 0.74,
+      baseScale: 0.70,
       isUpright: true,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.68,
+      shadowWidthFactor: 0.66,
     ),
     'smartphone': OfficeItemDef(
       id: 'smartphone',
@@ -484,10 +485,10 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/smartphone.png',
-      baseScale: 0.58,
+      baseScale: 0.47,
       isUpright: false,
-      surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.72,
+      surfacePref: SurfacePreference.deskPreferred,
+      shadowWidthFactor: 0.70,
     ),
     'smartphone_coral': OfficeItemDef(
       id: 'smartphone_coral',
@@ -495,10 +496,10 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/smartphone_coral.png',
-      baseScale: 0.58,
+      baseScale: 0.47,
       isUpright: false,
-      surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.72,
+      surfacePref: SurfacePreference.deskPreferred,
+      shadowWidthFactor: 0.70,
     ),
     'smartphone_lavender': OfficeItemDef(
       id: 'smartphone_lavender',
@@ -506,10 +507,10 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/smartphone_lavender.png',
-      baseScale: 0.58,
+      baseScale: 0.47,
       isUpright: false,
-      surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.72,
+      surfacePref: SurfacePreference.deskPreferred,
+      shadowWidthFactor: 0.70,
     ),
     'usb_cable': OfficeItemDef(
       id: 'usb_cable',
@@ -517,10 +518,10 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/usb_cable.png',
-      baseScale: 0.60,
+      baseScale: 0.54,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.76,
+      shadowWidthFactor: 0.74,
     ),
     'cable_coral': OfficeItemDef(
       id: 'cable_coral',
@@ -528,10 +529,10 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/cable_coral.png',
-      baseScale: 0.60,
+      baseScale: 0.54,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.76,
+      shadowWidthFactor: 0.74,
     ),
     'cable_mint': OfficeItemDef(
       id: 'cable_mint',
@@ -539,23 +540,23 @@ class OfficeCatalog {
       categoryKey: 'tech',
       categoryLabel: 'Tech Gear',
       assetPath: 'assets/images/items/cable_mint.png',
-      baseScale: 0.60,
+      baseScale: 0.54,
       isUpright: false,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.76,
+      shadowWidthFactor: 0.74,
     ),
 
-    // --- DESK ACCESSORIES & DECOR ---
+    // --- DESK ACCESSORIES & DECOR (strictly on desks/tables!) ---
     'calculator': OfficeItemDef(
       id: 'calculator',
       name: 'Lavender Calculator',
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/calculator.png',
-      baseScale: 0.62,
+      baseScale: 0.54,
       isUpright: false,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.74,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.72,
     ),
     'calculator_mint': OfficeItemDef(
       id: 'calculator_mint',
@@ -563,10 +564,10 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/calculator_mint.png',
-      baseScale: 0.62,
+      baseScale: 0.54,
       isUpright: false,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.74,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.72,
     ),
     'calculator_coral': OfficeItemDef(
       id: 'calculator_coral',
@@ -574,10 +575,10 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/calculator_coral.png',
-      baseScale: 0.62,
+      baseScale: 0.54,
       isUpright: false,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.74,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.72,
     ),
     'desk_lamp': OfficeItemDef(
       id: 'desk_lamp',
@@ -585,10 +586,10 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/desk_lamp.png',
-      baseScale: 0.84,
+      baseScale: 0.82,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.54,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.52,
     ),
     'lamp_mint': OfficeItemDef(
       id: 'lamp_mint',
@@ -596,10 +597,10 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/lamp_mint.png',
-      baseScale: 0.84,
+      baseScale: 0.82,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.54,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.52,
     ),
     'lamp_coral': OfficeItemDef(
       id: 'lamp_coral',
@@ -607,10 +608,10 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/lamp_coral.png',
-      baseScale: 0.84,
+      baseScale: 0.82,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.54,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.52,
     ),
     'desk_clock': OfficeItemDef(
       id: 'desk_clock',
@@ -618,10 +619,10 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/desk_clock.png',
-      baseScale: 0.62,
+      baseScale: 0.54,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.62,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.60,
     ),
     'clock_coral': OfficeItemDef(
       id: 'clock_coral',
@@ -629,10 +630,10 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/clock_coral.png',
-      baseScale: 0.62,
+      baseScale: 0.54,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.62,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.60,
     ),
     'clock_yellow': OfficeItemDef(
       id: 'clock_yellow',
@@ -640,10 +641,10 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/clock_yellow.png',
-      baseScale: 0.62,
+      baseScale: 0.54,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.62,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.60,
     ),
     'succulent': OfficeItemDef(
       id: 'succulent',
@@ -651,10 +652,10 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/succulent.png',
-      baseScale: 0.62,
+      baseScale: 0.50,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.56,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.54,
     ),
     'succulent_bluepot': OfficeItemDef(
       id: 'succulent_bluepot',
@@ -662,10 +663,10 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/succulent_bluepot.png',
-      baseScale: 0.62,
+      baseScale: 0.50,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.56,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.54,
     ),
     'id_badge': OfficeItemDef(
       id: 'id_badge',
@@ -673,10 +674,10 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/id_badge.png',
-      baseScale: 0.60,
+      baseScale: 0.50,
       isUpright: false,
-      surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.68,
+      surfacePref: SurfacePreference.deskPreferred,
+      shadowWidthFactor: 0.66,
     ),
     'badge_coral': OfficeItemDef(
       id: 'badge_coral',
@@ -684,10 +685,10 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/badge_coral.png',
-      baseScale: 0.60,
+      baseScale: 0.50,
       isUpright: false,
-      surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.68,
+      surfacePref: SurfacePreference.deskPreferred,
+      shadowWidthFactor: 0.66,
     ),
     'badge_mint': OfficeItemDef(
       id: 'badge_mint',
@@ -695,23 +696,23 @@ class OfficeCatalog {
       categoryKey: 'desk_gear',
       categoryLabel: 'Desk Gear',
       assetPath: 'assets/images/items/badge_mint.png',
-      baseScale: 0.60,
+      baseScale: 0.50,
       isUpright: false,
-      surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.68,
+      surfacePref: SurfacePreference.deskPreferred,
+      shadowWidthFactor: 0.66,
     ),
 
-    // --- COFFEE, MUGS & DRINKWARE (all upright standing!) ---
+    // --- COFFEE, MUGS & DRINKWARE (open mugs/cups strictly on desks/tables/counters!) ---
     'coffee_mug': OfficeItemDef(
       id: 'coffee_mug',
       name: 'Blue-Striped Mug',
       categoryKey: 'drinks',
       categoryLabel: 'Coffee & Drinks',
       assetPath: 'assets/images/items/coffee_mug.png',
-      baseScale: 0.56,
+      baseScale: 0.48,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.62,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.60,
     ),
     'mug_mint': OfficeItemDef(
       id: 'mug_mint',
@@ -719,10 +720,10 @@ class OfficeCatalog {
       categoryKey: 'drinks',
       categoryLabel: 'Coffee & Drinks',
       assetPath: 'assets/images/items/mug_mint.png',
-      baseScale: 0.56,
+      baseScale: 0.48,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.62,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.60,
     ),
     'mug_coral': OfficeItemDef(
       id: 'mug_coral',
@@ -730,10 +731,10 @@ class OfficeCatalog {
       categoryKey: 'drinks',
       categoryLabel: 'Coffee & Drinks',
       assetPath: 'assets/images/items/mug_coral.png',
-      baseScale: 0.56,
+      baseScale: 0.48,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.62,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.60,
     ),
     'mug_mustard': OfficeItemDef(
       id: 'mug_mustard',
@@ -741,10 +742,10 @@ class OfficeCatalog {
       categoryKey: 'drinks',
       categoryLabel: 'Coffee & Drinks',
       assetPath: 'assets/images/items/mug_mustard.png',
-      baseScale: 0.56,
+      baseScale: 0.48,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.62,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.60,
     ),
     'water_bottle': OfficeItemDef(
       id: 'water_bottle',
@@ -752,10 +753,10 @@ class OfficeCatalog {
       categoryKey: 'drinks',
       categoryLabel: 'Coffee & Drinks',
       assetPath: 'assets/images/items/water_bottle.png',
-      baseScale: 0.68,
+      baseScale: 0.62,
       isUpright: true,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.48,
+      shadowWidthFactor: 0.46,
     ),
     'bottle_coral': OfficeItemDef(
       id: 'bottle_coral',
@@ -763,10 +764,10 @@ class OfficeCatalog {
       categoryKey: 'drinks',
       categoryLabel: 'Coffee & Drinks',
       assetPath: 'assets/images/items/bottle_coral.png',
-      baseScale: 0.68,
+      baseScale: 0.62,
       isUpright: true,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.48,
+      shadowWidthFactor: 0.46,
     ),
     'bottle_sky': OfficeItemDef(
       id: 'bottle_sky',
@@ -774,10 +775,10 @@ class OfficeCatalog {
       categoryKey: 'drinks',
       categoryLabel: 'Coffee & Drinks',
       assetPath: 'assets/images/items/bottle_sky.png',
-      baseScale: 0.68,
+      baseScale: 0.62,
       isUpright: true,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.48,
+      shadowWidthFactor: 0.46,
     ),
     'bottle_yellow': OfficeItemDef(
       id: 'bottle_yellow',
@@ -785,10 +786,10 @@ class OfficeCatalog {
       categoryKey: 'drinks',
       categoryLabel: 'Coffee & Drinks',
       assetPath: 'assets/images/items/bottle_yellow.png',
-      baseScale: 0.68,
+      baseScale: 0.62,
       isUpright: true,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.48,
+      shadowWidthFactor: 0.46,
     ),
     'takeaway_cup': OfficeItemDef(
       id: 'takeaway_cup',
@@ -796,10 +797,10 @@ class OfficeCatalog {
       categoryKey: 'drinks',
       categoryLabel: 'Coffee & Drinks',
       assetPath: 'assets/images/items/takeaway_cup.png',
-      baseScale: 0.58,
+      baseScale: 0.48,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.54,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.52,
     ),
     'takeaway_mint': OfficeItemDef(
       id: 'takeaway_mint',
@@ -807,10 +808,10 @@ class OfficeCatalog {
       categoryKey: 'drinks',
       categoryLabel: 'Coffee & Drinks',
       assetPath: 'assets/images/items/takeaway_mint.png',
-      baseScale: 0.58,
+      baseScale: 0.48,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.54,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.52,
     ),
     'takeaway_coral': OfficeItemDef(
       id: 'takeaway_coral',
@@ -818,23 +819,23 @@ class OfficeCatalog {
       categoryKey: 'drinks',
       categoryLabel: 'Coffee & Drinks',
       assetPath: 'assets/images/items/takeaway_coral.png',
-      baseScale: 0.58,
+      baseScale: 0.48,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.54,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.52,
     ),
 
-    // --- OFFICE SNACKS & LUNCH (upright plates & bags) ---
+    // --- OFFICE SNACKS & LUNCH (donuts on plates NEVER on the floor!) ---
     'donut': OfficeItemDef(
       id: 'donut',
       name: 'Strawberry Donut',
       categoryKey: 'snacks',
       categoryLabel: 'Office Snacks',
       assetPath: 'assets/images/items/donut.png',
-      baseScale: 0.58,
+      baseScale: 0.52,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.80,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.78,
     ),
     'donut_choco': OfficeItemDef(
       id: 'donut_choco',
@@ -842,10 +843,10 @@ class OfficeCatalog {
       categoryKey: 'snacks',
       categoryLabel: 'Office Snacks',
       assetPath: 'assets/images/items/donut_choco.png',
-      baseScale: 0.58,
+      baseScale: 0.52,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.80,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.78,
     ),
     'donut_matcha': OfficeItemDef(
       id: 'donut_matcha',
@@ -853,10 +854,10 @@ class OfficeCatalog {
       categoryKey: 'snacks',
       categoryLabel: 'Office Snacks',
       assetPath: 'assets/images/items/donut_matcha.png',
-      baseScale: 0.58,
+      baseScale: 0.52,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.80,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.78,
     ),
     'donut_blueberry': OfficeItemDef(
       id: 'donut_blueberry',
@@ -864,10 +865,10 @@ class OfficeCatalog {
       categoryKey: 'snacks',
       categoryLabel: 'Office Snacks',
       assetPath: 'assets/images/items/donut_blueberry.png',
-      baseScale: 0.58,
+      baseScale: 0.52,
       isUpright: true,
-      surfacePref: SurfacePreference.deskPreferred,
-      shadowWidthFactor: 0.80,
+      surfacePref: SurfacePreference.deskOnly,
+      shadowWidthFactor: 0.78,
     ),
     'lunch_bag': OfficeItemDef(
       id: 'lunch_bag',
@@ -875,10 +876,10 @@ class OfficeCatalog {
       categoryKey: 'snacks',
       categoryLabel: 'Office Snacks',
       assetPath: 'assets/images/items/lunch_bag.png',
-      baseScale: 0.76,
+      baseScale: 0.74,
       isUpright: true,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.74,
+      shadowWidthFactor: 0.72,
     ),
     'lunch_green': OfficeItemDef(
       id: 'lunch_green',
@@ -886,23 +887,23 @@ class OfficeCatalog {
       categoryKey: 'snacks',
       categoryLabel: 'Office Snacks',
       assetPath: 'assets/images/items/lunch_green.png',
-      baseScale: 0.76,
+      baseScale: 0.74,
       isUpright: true,
       surfacePref: SurfacePreference.anySurface,
-      shadowWidthFactor: 0.74,
+      shadowWidthFactor: 0.72,
     ),
 
-    // --- OFFICE BRIEFCASES (always stand upright on floor/rug!) ---
+    // --- OFFICE BRIEFCASES (ALWAYS upright on carpet/floor!) ---
     'briefcase': OfficeItemDef(
       id: 'briefcase',
       name: 'Tan Leather Briefcase',
       categoryKey: 'bags',
       categoryLabel: 'Briefcases',
       assetPath: 'assets/images/items/briefcase.png',
-      baseScale: 1.04,
+      baseScale: 1.18,
       isUpright: true,
-      surfacePref: SurfacePreference.floorPreferred,
-      shadowWidthFactor: 0.78,
+      surfacePref: SurfacePreference.floorOnly,
+      shadowWidthFactor: 0.80,
     ),
     'briefcase_navy': OfficeItemDef(
       id: 'briefcase_navy',
@@ -910,10 +911,10 @@ class OfficeCatalog {
       categoryKey: 'bags',
       categoryLabel: 'Briefcases',
       assetPath: 'assets/images/items/briefcase_navy.png',
-      baseScale: 1.04,
+      baseScale: 1.18,
       isUpright: true,
-      surfacePref: SurfacePreference.floorPreferred,
-      shadowWidthFactor: 0.78,
+      surfacePref: SurfacePreference.floorOnly,
+      shadowWidthFactor: 0.80,
     ),
     'briefcase_olive': OfficeItemDef(
       id: 'briefcase_olive',
@@ -921,10 +922,10 @@ class OfficeCatalog {
       categoryKey: 'bags',
       categoryLabel: 'Briefcases',
       assetPath: 'assets/images/items/briefcase_olive.png',
-      baseScale: 1.04,
+      baseScale: 1.18,
       isUpright: true,
-      surfacePref: SurfacePreference.floorPreferred,
-      shadowWidthFactor: 0.78,
+      surfacePref: SurfacePreference.floorOnly,
+      shadowWidthFactor: 0.80,
     ),
     'briefcase_espresso': OfficeItemDef(
       id: 'briefcase_espresso',
@@ -932,203 +933,186 @@ class OfficeCatalog {
       categoryKey: 'bags',
       categoryLabel: 'Briefcases',
       assetPath: 'assets/images/items/briefcase_espresso.png',
-      baseScale: 1.04,
+      baseScale: 1.18,
       isUpright: true,
-      surfacePref: SurfacePreference.floorPreferred,
-      shadowWidthFactor: 0.78,
+      surfacePref: SurfacePreference.floorOnly,
+      shadowWidthFactor: 0.80,
     ),
   };
 
   // =========================================================================
-  // EXACT PIXEL-MAPPED SURFACE CONTOUR ANCHORS (Measured on 0.0..1.0 grid!)
-  // Every single anchor sits strictly INSIDE a flat wooden desk, table,
-  // stone countertop, credenza, rug, or open floor — ZERO vertical surfaces!
+  // SAFE-MARGINED INTERIOR SURFACE ANCHOR TABLES (Zero edge overhangs!)
   // =========================================================================
 
   static const List<SurfaceSlot> _executiveSlots = [
-    // Executive Desk Flat Wood Top
-    SurfaceSlot(0.35, 0.53, SurfaceKind.deskTop, flatTiltDeg: -10),
-    SurfaceSlot(0.46, 0.50, SurfaceKind.deskTop, flatTiltDeg: -8),
-    SurfaceSlot(0.57, 0.46, SurfaceKind.deskTop, flatTiltDeg: -6),
-    SurfaceSlot(0.67, 0.45, SurfaceKind.deskTop, flatTiltDeg: 4),
-    SurfaceSlot(0.73, 0.48, SurfaceKind.deskTop, flatTiltDeg: 6),
-    SurfaceSlot(0.45, 0.55, SurfaceKind.deskTop, flatTiltDeg: -5),
-    SurfaceSlot(0.58, 0.51, SurfaceKind.deskTop, flatTiltDeg: 5),
-    // Low Coffee Table Flat Top (lower-left)
-    SurfaceSlot(0.11, 0.74, SurfaceKind.lowTable, flatTiltDeg: 8),
-    SurfaceSlot(0.20, 0.78, SurfaceKind.lowTable, flatTiltDeg: -4),
-    // Cream Oval Carpet & Open Parquet Floor (zero chair/drawer collisions!)
-    SurfaceSlot(0.57, 0.75, SurfaceKind.rugFloor, flatTiltDeg: -6),
-    SurfaceSlot(0.67, 0.72, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.78, 0.70, SurfaceKind.rugFloor, flatTiltDeg: -4),
-    SurfaceSlot(0.87, 0.72, SurfaceKind.rugFloor, flatTiltDeg: 6),
-    SurfaceSlot(0.61, 0.80, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.72, 0.78, SurfaceKind.rugFloor, flatTiltDeg: -7),
-    SurfaceSlot(0.82, 0.77, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.68, 0.84, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.78, 0.83, SurfaceKind.rugFloor, flatTiltDeg: 6),
-    SurfaceSlot(0.44, 0.81, SurfaceKind.rugFloor, flatTiltDeg: -4),
-    SurfaceSlot(0.53, 0.85, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.47, 0.70, SurfaceKind.rugFloor, flatTiltDeg: -6),
-    SurfaceSlot(0.87, 0.61, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.39, 0.74, SurfaceKind.rugFloor, flatTiltDeg: 6),
-    SurfaceSlot(0.88, 0.82, SurfaceKind.rugFloor, flatTiltDeg: -5),
+    // Executive Desk Safe Interior (10 well-spaced slots on flat mahogany top)
+    SurfaceSlot(0.36, 0.53, SurfaceKind.deskTop, flatTiltDeg: -8),
+    SurfaceSlot(0.45, 0.50, SurfaceKind.deskTop, flatTiltDeg: -6),
+    SurfaceSlot(0.55, 0.47, SurfaceKind.deskTop, flatTiltDeg: -5),
+    SurfaceSlot(0.64, 0.45, SurfaceKind.deskTop, flatTiltDeg: 4),
+    SurfaceSlot(0.71, 0.48, SurfaceKind.deskTop, flatTiltDeg: 5),
+    SurfaceSlot(0.44, 0.55, SurfaceKind.deskTop, flatTiltDeg: -5),
+    SurfaceSlot(0.54, 0.52, SurfaceKind.deskTop, flatTiltDeg: 4),
+    SurfaceSlot(0.63, 0.49, SurfaceKind.deskTop, flatTiltDeg: -4),
+    SurfaceSlot(0.49, 0.53, SurfaceKind.deskTop, flatTiltDeg: 3),
+    SurfaceSlot(0.59, 0.50, SurfaceKind.deskTop, flatTiltDeg: -3),
+    // Low Coffee Table Center Safe Interior (strictly centered!)
+    SurfaceSlot(0.14, 0.77, SurfaceKind.lowTable, flatTiltDeg: 6),
+    // Cream Oval Carpet Safe Interior (zero near desk pedestal or chair!)
+    SurfaceSlot(0.59, 0.75, SurfaceKind.rugFloor, flatTiltDeg: -5),
+    SurfaceSlot(0.69, 0.72, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.79, 0.71, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.86, 0.74, SurfaceKind.rugFloor, flatTiltDeg: 5),
+    SurfaceSlot(0.63, 0.80, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.73, 0.78, SurfaceKind.rugFloor, flatTiltDeg: -5),
+    SurfaceSlot(0.82, 0.79, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.70, 0.84, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.79, 0.83, SurfaceKind.rugFloor, flatTiltDeg: 5),
+    SurfaceSlot(0.54, 0.82, SurfaceKind.rugFloor, flatTiltDeg: -3),
+    SurfaceSlot(0.86, 0.62, SurfaceKind.rugFloor, flatTiltDeg: 4),
   ];
 
   static const List<SurfaceSlot> _techhubSlots = [
-    // Left L-Desk Flat Wood Top
-    SurfaceSlot(0.22, 0.42, SurfaceKind.deskTop, flatTiltDeg: -8),
-    SurfaceSlot(0.32, 0.39, SurfaceKind.deskTop, flatTiltDeg: -6),
-    SurfaceSlot(0.43, 0.35, SurfaceKind.deskTop, flatTiltDeg: -4),
-    SurfaceSlot(0.53, 0.33, SurfaceKind.deskTop, flatTiltDeg: 5),
-    SurfaceSlot(0.38, 0.41, SurfaceKind.deskTop, flatTiltDeg: 4),
-    // Right L-Desk Flat Wood Top (avoiding navy chair back!)
+    // Left L-Desk Flat Wood Top (6 interior slots)
+    SurfaceSlot(0.24, 0.42, SurfaceKind.deskTop, flatTiltDeg: -7),
+    SurfaceSlot(0.34, 0.39, SurfaceKind.deskTop, flatTiltDeg: -6),
+    SurfaceSlot(0.43, 0.36, SurfaceKind.deskTop, flatTiltDeg: -4),
+    SurfaceSlot(0.52, 0.34, SurfaceKind.deskTop, flatTiltDeg: 4),
+    SurfaceSlot(0.32, 0.43, SurfaceKind.deskTop, flatTiltDeg: -5),
+    SurfaceSlot(0.44, 0.39, SurfaceKind.deskTop, flatTiltDeg: 3),
+    // Right L-Desk Flat Wood Top (cleanly behind/right of navy chair!)
     SurfaceSlot(0.64, 0.37, SurfaceKind.deskTop, flatTiltDeg: 6),
-    SurfaceSlot(0.74, 0.40, SurfaceKind.deskTop, flatTiltDeg: 8),
-    SurfaceSlot(0.84, 0.43, SurfaceKind.deskTop, flatTiltDeg: 6),
-    SurfaceSlot(0.90, 0.47, SurfaceKind.deskTop, flatTiltDeg: -4),
-    // Large Round Pale-Blue Office Rug & Open Wood Floor
-    SurfaceSlot(0.22, 0.78, SurfaceKind.rugFloor, flatTiltDeg: -6),
-    SurfaceSlot(0.33, 0.74, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.44, 0.72, SurfaceKind.rugFloor, flatTiltDeg: -4),
-    SurfaceSlot(0.56, 0.72, SurfaceKind.rugFloor, flatTiltDeg: 6),
-    SurfaceSlot(0.68, 0.74, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.79, 0.77, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.29, 0.82, SurfaceKind.rugFloor, flatTiltDeg: 6),
-    SurfaceSlot(0.41, 0.80, SurfaceKind.rugFloor, flatTiltDeg: -5),
+    SurfaceSlot(0.73, 0.40, SurfaceKind.deskTop, flatTiltDeg: 7),
+    SurfaceSlot(0.82, 0.43, SurfaceKind.deskTop, flatTiltDeg: 6),
+    SurfaceSlot(0.89, 0.46, SurfaceKind.deskTop, flatTiltDeg: 5),
+    SurfaceSlot(0.79, 0.46, SurfaceKind.deskTop, flatTiltDeg: 4),
+    // Large Round Pale-Blue Office Rug Safe Interior
+    SurfaceSlot(0.24, 0.78, SurfaceKind.rugFloor, flatTiltDeg: -5),
+    SurfaceSlot(0.34, 0.74, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.45, 0.73, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.56, 0.73, SurfaceKind.rugFloor, flatTiltDeg: 5),
+    SurfaceSlot(0.67, 0.75, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.76, 0.78, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.31, 0.82, SurfaceKind.rugFloor, flatTiltDeg: 5),
+    SurfaceSlot(0.42, 0.80, SurfaceKind.rugFloor, flatTiltDeg: -4),
     SurfaceSlot(0.53, 0.80, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.65, 0.82, SurfaceKind.rugFloor, flatTiltDeg: -6),
-    SurfaceSlot(0.76, 0.83, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.47, 0.86, SurfaceKind.rugFloor, flatTiltDeg: -4),
-    SurfaceSlot(0.59, 0.86, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.34, 0.62, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.43, 0.60, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.84, 0.66, SurfaceKind.rugFloor, flatTiltDeg: -6),
-    SurfaceSlot(0.20, 0.70, SurfaceKind.rugFloor, flatTiltDeg: 5),
+    SurfaceSlot(0.64, 0.82, SurfaceKind.rugFloor, flatTiltDeg: -5),
+    SurfaceSlot(0.73, 0.83, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.48, 0.85, SurfaceKind.rugFloor, flatTiltDeg: -3),
+    SurfaceSlot(0.34, 0.63, SurfaceKind.rugFloor, flatTiltDeg: -4),
   ];
 
   static const List<SurfaceSlot> _meetingSlots = [
-    // Grand Oval Conference Table Flat Oak Top (16 crisp slots!)
-    SurfaceSlot(0.16, 0.52, SurfaceKind.deskTop, flatTiltDeg: 6),
-    SurfaceSlot(0.26, 0.52, SurfaceKind.deskTop, flatTiltDeg: 8),
-    SurfaceSlot(0.37, 0.54, SurfaceKind.deskTop, flatTiltDeg: 6),
-    SurfaceSlot(0.48, 0.57, SurfaceKind.deskTop, flatTiltDeg: 8),
-    SurfaceSlot(0.59, 0.60, SurfaceKind.deskTop, flatTiltDeg: 6),
-    SurfaceSlot(0.70, 0.63, SurfaceKind.deskTop, flatTiltDeg: 8),
-    SurfaceSlot(0.81, 0.66, SurfaceKind.deskTop, flatTiltDeg: 6),
-    SurfaceSlot(0.24, 0.57, SurfaceKind.deskTop, flatTiltDeg: -4),
-    SurfaceSlot(0.35, 0.60, SurfaceKind.deskTop, flatTiltDeg: 5),
-    SurfaceSlot(0.46, 0.63, SurfaceKind.deskTop, flatTiltDeg: -5),
-    SurfaceSlot(0.57, 0.66, SurfaceKind.deskTop, flatTiltDeg: 6),
-    SurfaceSlot(0.68, 0.69, SurfaceKind.deskTop, flatTiltDeg: -4),
-    SurfaceSlot(0.79, 0.71, SurfaceKind.deskTop, flatTiltDeg: 5),
-    SurfaceSlot(0.87, 0.68, SurfaceKind.deskTop, flatTiltDeg: -4),
-    SurfaceSlot(0.52, 0.54, SurfaceKind.deskTop, flatTiltDeg: 5),
-    SurfaceSlot(0.65, 0.58, SurfaceKind.deskTop, flatTiltDeg: -4),
-    // Credenza Sideboard Flat Top (upper-right)
-    SurfaceSlot(0.76, 0.37, SurfaceKind.lowTable, flatTiltDeg: 6),
-    SurfaceSlot(0.85, 0.40, SurfaceKind.lowTable, flatTiltDeg: 8),
-    SurfaceSlot(0.92, 0.43, SurfaceKind.lowTable, flatTiltDeg: 4),
-    // Open Wood Floor (clean foreground spaces away from chairs!)
-    SurfaceSlot(0.14, 0.84, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.26, 0.85, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.72, 0.85, SurfaceKind.rugFloor, flatTiltDeg: -6),
-    SurfaceSlot(0.83, 0.84, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.90, 0.81, SurfaceKind.rugFloor, flatTiltDeg: -4),
-    SurfaceSlot(0.39, 0.86, SurfaceKind.rugFloor, flatTiltDeg: 5),
+    // Grand Oval Conference Table Safe Interior (16 slots strictly inside oak top!)
+    SurfaceSlot(0.18, 0.52, SurfaceKind.deskTop, flatTiltDeg: 6),
+    SurfaceSlot(0.28, 0.52, SurfaceKind.deskTop, flatTiltDeg: 7),
+    SurfaceSlot(0.39, 0.55, SurfaceKind.deskTop, flatTiltDeg: 6),
+    SurfaceSlot(0.50, 0.58, SurfaceKind.deskTop, flatTiltDeg: 7),
+    SurfaceSlot(0.61, 0.61, SurfaceKind.deskTop, flatTiltDeg: 6),
+    SurfaceSlot(0.72, 0.64, SurfaceKind.deskTop, flatTiltDeg: 7),
+    SurfaceSlot(0.81, 0.67, SurfaceKind.deskTop, flatTiltDeg: 5),
+    SurfaceSlot(0.26, 0.57, SurfaceKind.deskTop, flatTiltDeg: -4),
+    SurfaceSlot(0.37, 0.60, SurfaceKind.deskTop, flatTiltDeg: 5),
+    SurfaceSlot(0.48, 0.63, SurfaceKind.deskTop, flatTiltDeg: -4),
+    SurfaceSlot(0.59, 0.66, SurfaceKind.deskTop, flatTiltDeg: 5),
+    SurfaceSlot(0.69, 0.69, SurfaceKind.deskTop, flatTiltDeg: -4),
+    SurfaceSlot(0.78, 0.70, SurfaceKind.deskTop, flatTiltDeg: 4),
+    SurfaceSlot(0.45, 0.54, SurfaceKind.deskTop, flatTiltDeg: 5),
+    SurfaceSlot(0.57, 0.58, SurfaceKind.deskTop, flatTiltDeg: -4),
+    SurfaceSlot(0.68, 0.62, SurfaceKind.deskTop, flatTiltDeg: 4),
+    // Credenza Top Surface (strictly on top, away from front drawers!)
+    SurfaceSlot(0.78, 0.37, SurfaceKind.lowTable, flatTiltDeg: 6),
+    SurfaceSlot(0.86, 0.40, SurfaceKind.lowTable, flatTiltDeg: 6),
+    // Clean Open Wood Floor (strictly clear of chair wheels!)
+    SurfaceSlot(0.14, 0.85, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.74, 0.85, SurfaceKind.rugFloor, flatTiltDeg: -5),
+    SurfaceSlot(0.85, 0.83, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.90, 0.80, SurfaceKind.rugFloor, flatTiltDeg: -3),
   ];
 
   static const List<SurfaceSlot> _breakroomSlots = [
-    // White Stone Countertop (left-back)
-    SurfaceSlot(0.22, 0.37, SurfaceKind.deskTop, flatTiltDeg: -6),
-    SurfaceSlot(0.31, 0.39, SurfaceKind.deskTop, flatTiltDeg: 5),
-    SurfaceSlot(0.38, 0.41, SurfaceKind.deskTop, flatTiltDeg: -4),
-    SurfaceSlot(0.24, 0.42, SurfaceKind.deskTop, flatTiltDeg: 4),
-    SurfaceSlot(0.32, 0.44, SurfaceKind.deskTop, flatTiltDeg: -5),
-    // Wooden Office Lunch Table Flat Top
-    SurfaceSlot(0.43, 0.73, SurfaceKind.deskTop, flatTiltDeg: -6),
-    SurfaceSlot(0.53, 0.70, SurfaceKind.deskTop, flatTiltDeg: -8),
-    SurfaceSlot(0.64, 0.67, SurfaceKind.deskTop, flatTiltDeg: -6),
-    SurfaceSlot(0.75, 0.64, SurfaceKind.deskTop, flatTiltDeg: -8),
-    SurfaceSlot(0.85, 0.62, SurfaceKind.deskTop, flatTiltDeg: -6),
-    SurfaceSlot(0.55, 0.76, SurfaceKind.deskTop, flatTiltDeg: 4),
-    SurfaceSlot(0.66, 0.73, SurfaceKind.deskTop, flatTiltDeg: -5),
-    SurfaceSlot(0.77, 0.70, SurfaceKind.deskTop, flatTiltDeg: 5),
-    SurfaceSlot(0.87, 0.67, SurfaceKind.deskTop, flatTiltDeg: -4),
-    SurfaceSlot(0.61, 0.79, SurfaceKind.deskTop, flatTiltDeg: -6),
-    SurfaceSlot(0.72, 0.76, SurfaceKind.deskTop, flatTiltDeg: 4),
-    // Open Checkered Tile Floor (clean aisles, zero cabinet doors!)
-    SurfaceSlot(0.14, 0.74, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.23, 0.72, SurfaceKind.rugFloor, flatTiltDeg: 6),
-    SurfaceSlot(0.16, 0.81, SurfaceKind.rugFloor, flatTiltDeg: -4),
-    SurfaceSlot(0.26, 0.80, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.35, 0.84, SurfaceKind.rugFloor, flatTiltDeg: -6),
-    SurfaceSlot(0.78, 0.53, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.88, 0.55, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.18, 0.86, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    // White Stone Countertop (strictly ON the flat white top!)
+    SurfaceSlot(0.21, 0.37, SurfaceKind.deskTop, flatTiltDeg: -5),
+    SurfaceSlot(0.29, 0.39, SurfaceKind.deskTop, flatTiltDeg: 4),
+    SurfaceSlot(0.35, 0.41, SurfaceKind.deskTop, flatTiltDeg: -4),
+    SurfaceSlot(0.24, 0.41, SurfaceKind.deskTop, flatTiltDeg: 4),
+    // Wooden Office Lunch Table Safe Interior (12 slots strictly inside oak rectangle!)
+    SurfaceSlot(0.46, 0.73, SurfaceKind.deskTop, flatTiltDeg: -6),
+    SurfaceSlot(0.55, 0.70, SurfaceKind.deskTop, flatTiltDeg: -7),
+    SurfaceSlot(0.65, 0.67, SurfaceKind.deskTop, flatTiltDeg: -6),
+    SurfaceSlot(0.75, 0.64, SurfaceKind.deskTop, flatTiltDeg: -7),
+    SurfaceSlot(0.83, 0.63, SurfaceKind.deskTop, flatTiltDeg: -5),
+    SurfaceSlot(0.56, 0.75, SurfaceKind.deskTop, flatTiltDeg: 4),
+    SurfaceSlot(0.66, 0.72, SurfaceKind.deskTop, flatTiltDeg: -4),
+    SurfaceSlot(0.76, 0.69, SurfaceKind.deskTop, flatTiltDeg: 4),
+    SurfaceSlot(0.84, 0.67, SurfaceKind.deskTop, flatTiltDeg: -4),
+    SurfaceSlot(0.62, 0.77, SurfaceKind.deskTop, flatTiltDeg: -5),
+    SurfaceSlot(0.72, 0.74, SurfaceKind.deskTop, flatTiltDeg: 4),
+    SurfaceSlot(0.51, 0.72, SurfaceKind.deskTop, flatTiltDeg: -4),
+    // Open Checkered Tile Floor (strictly for bags, bottles & folders — NEVER donuts!)
+    SurfaceSlot(0.15, 0.75, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.24, 0.74, SurfaceKind.rugFloor, flatTiltDeg: 5),
+    SurfaceSlot(0.17, 0.82, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.26, 0.82, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.82, 0.54, SurfaceKind.rugFloor, flatTiltDeg: -4),
   ];
 
   static const List<SurfaceSlot> _studioSlots = [
-    // Drafting Table & Layout Desk Flat Tops
-    SurfaceSlot(0.18, 0.38, SurfaceKind.deskTop, flatTiltDeg: -8),
-    SurfaceSlot(0.28, 0.35, SurfaceKind.deskTop, flatTiltDeg: -6),
+    // Drafting & Layout Desk Flat Tops
+    SurfaceSlot(0.19, 0.38, SurfaceKind.deskTop, flatTiltDeg: -7),
+    SurfaceSlot(0.29, 0.35, SurfaceKind.deskTop, flatTiltDeg: -6),
     SurfaceSlot(0.38, 0.34, SurfaceKind.deskTop, flatTiltDeg: -4),
-    SurfaceSlot(0.25, 0.42, SurfaceKind.deskTop, flatTiltDeg: -6),
+    SurfaceSlot(0.26, 0.42, SurfaceKind.deskTop, flatTiltDeg: -5),
     SurfaceSlot(0.36, 0.40, SurfaceKind.deskTop, flatTiltDeg: 4),
     SurfaceSlot(0.45, 0.39, SurfaceKind.deskTop, flatTiltDeg: -4),
-    SurfaceSlot(0.56, 0.36, SurfaceKind.deskTop, flatTiltDeg: 6),
-    SurfaceSlot(0.67, 0.40, SurfaceKind.deskTop, flatTiltDeg: 8),
-    SurfaceSlot(0.78, 0.43, SurfaceKind.deskTop, flatTiltDeg: 6),
-    SurfaceSlot(0.88, 0.46, SurfaceKind.deskTop, flatTiltDeg: 8),
+    SurfaceSlot(0.56, 0.36, SurfaceKind.deskTop, flatTiltDeg: 5),
+    SurfaceSlot(0.67, 0.40, SurfaceKind.deskTop, flatTiltDeg: 7),
+    SurfaceSlot(0.77, 0.43, SurfaceKind.deskTop, flatTiltDeg: 6),
+    SurfaceSlot(0.87, 0.46, SurfaceKind.deskTop, flatTiltDeg: 6),
     SurfaceSlot(0.73, 0.45, SurfaceKind.deskTop, flatTiltDeg: -4),
-    SurfaceSlot(0.83, 0.48, SurfaceKind.deskTop, flatTiltDeg: 5),
     // Open Wood Studio Floor & Geometric Rug
-    SurfaceSlot(0.18, 0.70, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.30, 0.68, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.44, 0.67, SurfaceKind.rugFloor, flatTiltDeg: -6),
-    SurfaceSlot(0.58, 0.68, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.74, 0.67, SurfaceKind.rugFloor, flatTiltDeg: -4),
-    SurfaceSlot(0.22, 0.77, SurfaceKind.rugFloor, flatTiltDeg: 6),
-    SurfaceSlot(0.35, 0.75, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.48, 0.74, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.64, 0.75, SurfaceKind.rugFloor, flatTiltDeg: -6),
-    SurfaceSlot(0.78, 0.74, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.88, 0.73, SurfaceKind.rugFloor, flatTiltDeg: -4),
-    SurfaceSlot(0.56, 0.82, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.69, 0.83, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.82, 0.81, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.19, 0.71, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.31, 0.69, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.45, 0.68, SurfaceKind.rugFloor, flatTiltDeg: -5),
+    SurfaceSlot(0.59, 0.69, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.74, 0.68, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.23, 0.78, SurfaceKind.rugFloor, flatTiltDeg: 5),
+    SurfaceSlot(0.36, 0.76, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.49, 0.75, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.65, 0.76, SurfaceKind.rugFloor, flatTiltDeg: -5),
+    SurfaceSlot(0.78, 0.75, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.58, 0.82, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.70, 0.83, SurfaceKind.rugFloor, flatTiltDeg: -4),
   ];
 
   static const List<SurfaceSlot> _cubicleSlots = [
     // Monitor Desk Flat Wood Top
-    SurfaceSlot(0.66, 0.46, SurfaceKind.deskTop, flatTiltDeg: 6),
-    SurfaceSlot(0.77, 0.48, SurfaceKind.deskTop, flatTiltDeg: 8),
-    SurfaceSlot(0.87, 0.50, SurfaceKind.deskTop, flatTiltDeg: 6),
-    SurfaceSlot(0.71, 0.52, SurfaceKind.deskTop, flatTiltDeg: -4),
-    SurfaceSlot(0.82, 0.54, SurfaceKind.deskTop, flatTiltDeg: 5),
-    SurfaceSlot(0.91, 0.56, SurfaceKind.deskTop, flatTiltDeg: -4),
+    SurfaceSlot(0.67, 0.46, SurfaceKind.deskTop, flatTiltDeg: 6),
+    SurfaceSlot(0.77, 0.48, SurfaceKind.deskTop, flatTiltDeg: 7),
+    SurfaceSlot(0.86, 0.50, SurfaceKind.deskTop, flatTiltDeg: 5),
+    SurfaceSlot(0.72, 0.52, SurfaceKind.deskTop, flatTiltDeg: -4),
+    SurfaceSlot(0.82, 0.54, SurfaceKind.deskTop, flatTiltDeg: 4),
+    SurfaceSlot(0.90, 0.55, SurfaceKind.deskTop, flatTiltDeg: -3),
     // Large Round Sage Rug & Open Wood Floor
-    SurfaceSlot(0.18, 0.74, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.29, 0.70, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.41, 0.68, SurfaceKind.rugFloor, flatTiltDeg: -6),
-    SurfaceSlot(0.54, 0.68, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.21, 0.81, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.33, 0.78, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.45, 0.76, SurfaceKind.rugFloor, flatTiltDeg: 6),
-    SurfaceSlot(0.57, 0.76, SurfaceKind.rugFloor, flatTiltDeg: -4),
-    SurfaceSlot(0.69, 0.77, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.81, 0.78, SurfaceKind.rugFloor, flatTiltDeg: -6),
-    SurfaceSlot(0.31, 0.84, SurfaceKind.rugFloor, flatTiltDeg: 5),
-    SurfaceSlot(0.43, 0.84, SurfaceKind.rugFloor, flatTiltDeg: -4),
-    SurfaceSlot(0.55, 0.84, SurfaceKind.rugFloor, flatTiltDeg: 6),
-    SurfaceSlot(0.67, 0.84, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.79, 0.83, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.89, 0.82, SurfaceKind.rugFloor, flatTiltDeg: -5),
-    SurfaceSlot(0.26, 0.64, SurfaceKind.rugFloor, flatTiltDeg: 4),
-    SurfaceSlot(0.42, 0.62, SurfaceKind.rugFloor, flatTiltDeg: -5),
+    SurfaceSlot(0.20, 0.74, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.31, 0.71, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.43, 0.69, SurfaceKind.rugFloor, flatTiltDeg: -5),
+    SurfaceSlot(0.55, 0.69, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.23, 0.81, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.35, 0.78, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.47, 0.76, SurfaceKind.rugFloor, flatTiltDeg: 5),
+    SurfaceSlot(0.59, 0.76, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.70, 0.77, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.81, 0.78, SurfaceKind.rugFloor, flatTiltDeg: -5),
+    SurfaceSlot(0.33, 0.84, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.45, 0.84, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.57, 0.84, SurfaceKind.rugFloor, flatTiltDeg: 5),
+    SurfaceSlot(0.69, 0.84, SurfaceKind.rugFloor, flatTiltDeg: -4),
+    SurfaceSlot(0.80, 0.83, SurfaceKind.rugFloor, flatTiltDeg: 4),
+    SurfaceSlot(0.29, 0.64, SurfaceKind.rugFloor, flatTiltDeg: 3),
   ];
 
-  /// 12 handcrafted zero-clone corporate office levels with surface-contoured placement!
+  /// 12 handcrafted zero-clone corporate office levels!
   static const List<OfficeLevelDef> levels = [
     OfficeLevelDef(
       levelNumber: 1,
@@ -1561,13 +1545,12 @@ class OfficeCatalog {
     );
   }
 
-  /// Surface-contoured, gravity-accurate, zero-clone placement engine:
-  /// 1. Briefcases always stand upright on rug/floor slots.
-  /// 2. Mugs, donuts, laptops, lamps, staplers prefer flat desk/table/counter slots.
-  /// 3. Upright objects NEVER tilt (0° gravity lock); flat items match desk perspective.
-  /// 4. Overflow items stack ONLY cleanly onto flat lying items (folders/notebooks/clipboards),
-  ///    never balancing a briefcase on a coffee cup!
-  /// 5. Final layers are Y-depth sorted back-to-front for natural 2.5D isometric perspective.
+  /// Strict Real-World Office Placement Engine:
+  /// - `deskOnly` items (donuts, mugs, lamps, keyboards, mice, staplers, clocks, succulents)
+  ///   NEVER spill onto the floor — they ALWAYS sit cleanly on desks/tables/counters!
+  /// - `floorOnly` items (briefcases) ALWAYS stand upright inside the open carpet/floor!
+  /// - Upright objects stay strictly 0 deg; flat items align to surface contours.
+  /// - Overflow creates natural overlapping desk/rug piles strictly on matching surface types.
   static List<PlacedItem> buildLevelItems(OfficeLevelDef level) {
     final rng = Random(level.seed);
     final rawSpawns = <_PendingSpawn>[];
@@ -1584,61 +1567,63 @@ class OfficeCatalog {
       }
     }
 
-    // Separate slots by surface type and shuffle deterministically
-    final deskSlots = level.slots
+    final allDeskSlots = level.slots
         .where((s) => s.kind == SurfaceKind.deskTop || s.kind == SurfaceKind.lowTable)
-        .toList()
-      ..shuffle(rng);
-    final floorSlots = level.slots
+        .toList();
+    final allFloorSlots = level.slots
         .where((s) => s.kind == SurfaceKind.rugFloor)
-        .toList()
-      ..shuffle(rng);
+        .toList();
 
-    // Order spawns so flat base items claim primary slots first, followed by upright items,
-    // ensuring any stacked overflow rests logically on top of flat folders/notebooks!
-    final floorItems = <_PendingSpawn>[];
-    final deskItems = <_PendingSpawn>[];
-    final anyFlatItems = <_PendingSpawn>[];
-    final anyUprightItems = <_PendingSpawn>[];
+    final freeDesk = List<SurfaceSlot>.from(allDeskSlots)..shuffle(rng);
+    final freeFloor = List<SurfaceSlot>.from(allFloorSlots)..shuffle(rng);
+
+    final deskOnlyItems = <_PendingSpawn>[];
+    final floorOnlyItems = <_PendingSpawn>[];
+    final deskPrefItems = <_PendingSpawn>[];
+    final anyItems = <_PendingSpawn>[];
 
     for (final s in rawSpawns) {
-      final def = items[s.itemId]!;
-      if (def.surfacePref == SurfacePreference.floorPreferred) {
-        floorItems.add(s);
-      } else if (def.surfacePref == SurfacePreference.deskPreferred) {
-        deskItems.add(s);
-      } else if (!def.isUpright) {
-        anyFlatItems.add(s);
-      } else {
-        anyUprightItems.add(s);
+      final pref = items[s.itemId]!.surfacePref;
+      switch (pref) {
+        case SurfacePreference.deskOnly:
+          deskOnlyItems.add(s);
+          break;
+        case SurfacePreference.floorOnly:
+          floorOnlyItems.add(s);
+          break;
+        case SurfacePreference.deskPreferred:
+          deskPrefItems.add(s);
+          break;
+        case SurfacePreference.anySurface:
+          anyItems.add(s);
+          break;
       }
     }
-    floorItems.shuffle(rng);
-    deskItems.shuffle(rng);
-    anyFlatItems.shuffle(rng);
-    anyUprightItems.shuffle(rng);
+    deskOnlyItems.shuffle(rng);
+    floorOnlyItems.shuffle(rng);
+    deskPrefItems.shuffle(rng);
+    anyItems.shuffle(rng);
 
     final assigned = <_PlacedAnchor>[];
+    final slotUsage = <SurfaceSlot, int>{};
 
-    // Helper to take next free slot from preferred list, falling back cleanly
-    SurfaceSlot? takeSlot(List<SurfaceSlot> primary, List<SurfaceSlot> secondary) {
-      if (primary.isNotEmpty) return primary.removeAt(0);
-      if (secondary.isNotEmpty) return secondary.removeAt(0);
-      return null;
-    }
-
-    void placeOnSlot(_PendingSpawn sp, SurfaceSlot slot, {int stackLevel = 0}) {
+    void placeOnSlot(_PendingSpawn sp, SurfaceSlot slot) {
       final def = items[sp.itemId]!;
-      // Tiny organic micro-jitter (+-0.008) so items stay 100% INSIDE their flat contour!
-      final jx = (rng.nextDouble() - 0.5) * 0.014;
-      final jy = (rng.nextDouble() - 0.5) * 0.010 - (stackLevel * 0.013);
-      final nx = (slot.x + jx).clamp(0.10, 0.90);
-      final ny = (slot.y + jy).clamp(0.32, 0.86);
+      final usedCount = slotUsage[slot] ?? 0;
+      slotUsage[slot] = usedCount + 1;
 
-      // GRAVITY LOCK: upright 3D items stand strictly at 0 deg; flat lying items follow desk contour!
+      // Subtle natural pile offset when sharing a desk/rug slot (stays strictly INSIDE contour!)
+      final dxPile = usedCount == 0 ? 0.0 : ((usedCount.isOdd ? 1 : -1) * 0.018);
+      final dyPile = usedCount == 0 ? 0.0 : (-usedCount * 0.011);
+      final jx = (rng.nextDouble() - 0.5) * 0.010;
+      final jy = (rng.nextDouble() - 0.5) * 0.008;
+
+      final nx = (slot.x + dxPile + jx).clamp(0.11, 0.90);
+      final ny = (slot.y + dyPile + jy).clamp(0.32, 0.86);
+
       final double rot = def.isUpright
           ? 0.0
-          : (slot.flatTiltDeg + (rng.nextDouble() - 0.5) * 8.0).clamp(-12.0, 12.0);
+          : (slot.flatTiltDeg + (rng.nextDouble() - 0.5) * 6.0).clamp(-10.0, 10.0);
 
       assigned.add(_PlacedAnchor(
         spawn: sp,
@@ -1647,68 +1632,49 @@ class OfficeCatalog {
         y: ny,
         rot: rot,
         scale: def.baseScale,
-        stackLevel: stackLevel,
-        isFlatBase: !def.isUpright,
+        stackLevel: usedCount,
       ));
     }
 
-    final overflow = <_PendingSpawn>[];
-
-    // 1. Place floor-preferred items (briefcases) squarely on rug/floor
-    for (final sp in floorItems) {
-      final slot = takeSlot(floorSlots, deskSlots);
-      if (slot != null) {
-        placeOnSlot(sp, slot);
-      } else {
-        overflow.add(sp);
-      }
+    // 1. STRICT deskOnly items ALWAYS go on desks/tables/counters (never floor!)
+    int deskWrapIdx = 0;
+    for (final sp in deskOnlyItems) {
+      final slot = freeDesk.isNotEmpty
+          ? freeDesk.removeAt(0)
+          : allDeskSlots[deskWrapIdx++ % allDeskSlots.length];
+      placeOnSlot(sp, slot);
     }
 
-    // 2. Place flat papers/folders/notebooks across desk & rug slots (great natural pile bases!)
-    for (final sp in anyFlatItems) {
-      final slot = (rng.nextBool() ? takeSlot(floorSlots, deskSlots) : takeSlot(deskSlots, floorSlots));
-      if (slot != null) {
-        placeOnSlot(sp, slot);
-      } else {
-        overflow.add(sp);
-      }
+    // 2. STRICT floorOnly items (briefcases) ALWAYS go on rug/floor!
+    int floorWrapIdx = 0;
+    for (final sp in floorOnlyItems) {
+      final slot = freeFloor.isNotEmpty
+          ? freeFloor.removeAt(0)
+          : allFloorSlots[floorWrapIdx++ % allFloorSlots.length];
+      placeOnSlot(sp, slot);
     }
 
-    // 3. Place desk-preferred items (mugs, laptops, lamps, donuts, keyboards, mice, staplers)
-    for (final sp in deskItems) {
-      final slot = takeSlot(deskSlots, floorSlots);
-      if (slot != null) {
-        placeOnSlot(sp, slot);
-      } else {
-        overflow.add(sp);
-      }
+    // 3. deskPreferred items (laptops, phones, scissors, rulers, badges) take remaining desk slots first
+    for (final sp in deskPrefItems) {
+      final slot = freeDesk.isNotEmpty
+          ? freeDesk.removeAt(0)
+          : (freeFloor.isNotEmpty
+              ? freeFloor.removeAt(0)
+              : allDeskSlots[deskWrapIdx++ % allDeskSlots.length]);
+      placeOnSlot(sp, slot);
     }
 
-    // 4. Place remaining upright flexible items
-    for (final sp in anyUprightItems) {
-      final slot = takeSlot(floorSlots, deskSlots);
-      if (slot != null) {
-        placeOnSlot(sp, slot);
-      } else {
-        overflow.add(sp);
-      }
+    // 4. anySurface items (folders, notebooks, clipboards, envelopes, bottles, lunch bags, cables, headphones)
+    for (final sp in anyItems) {
+      final slot = freeFloor.isNotEmpty
+          ? freeFloor.removeAt(0)
+          : (freeDesk.isNotEmpty
+              ? freeDesk.removeAt(0)
+              : allFloorSlots[floorWrapIdx++ % allFloorSlots.length]);
+      placeOnSlot(sp, slot);
     }
 
-    // 5. Place any overflow items logically ON TOP of flat lying items (folders/notebooks/clipboards)
-    // so denser levels create natural paper-stack digging puzzles without impossible floating piles!
-    final flatBases = assigned.where((a) => a.isFlatBase).toList()..shuffle(rng);
-    final fallbackBases = List<_PlacedAnchor>.from(assigned)..shuffle(rng);
-    int flatIdx = 0;
-    int fbIdx = 0;
-    for (final sp in overflow) {
-      final base = flatBases.isNotEmpty
-          ? flatBases[flatIdx++ % flatBases.length]
-          : fallbackBases[fbIdx++ % fallbackBases.length];
-      final nextStack = base.stackLevel + 1;
-      placeOnSlot(sp, base.slot, stackLevel: nextStack);
-    }
-
-    // 6. Natural 2.5D isometric Y-depth sorting: stackLevel first, then back-to-front normY!
+    // 5. True 2.5D back-to-front isometric depth sort (stack level, then normY)
     assigned.sort((a, b) {
       final sCmp = a.stackLevel.compareTo(b.stackLevel);
       if (sCmp != 0) return sCmp;
@@ -1844,7 +1810,6 @@ class _PlacedAnchor {
   final double rot;
   final double scale;
   final int stackLevel;
-  final bool isFlatBase;
 
   _PlacedAnchor({
     required this.spawn,
@@ -1854,6 +1819,5 @@ class _PlacedAnchor {
     required this.rot,
     required this.scale,
     required this.stackLevel,
-    required this.isFlatBase,
   });
 }
