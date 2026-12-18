@@ -391,8 +391,8 @@ class _StorageBasketWidgetState extends State<StorageBasketWidget>
         child: child,
       ),
       child: SizedBox(
-        width: 104,
-        height: 92,
+        width: 112,
+        height: 100,
         child: Stack(
           clipBehavior: Clip.none,
           alignment: Alignment.center,
@@ -400,97 +400,119 @@ class _StorageBasketWidgetState extends State<StorageBasketWidget>
             // Cyan-white completion aura glow
             if (completing)
               Container(
-                width: 112,
-                height: 84,
+                width: 118,
+                height: 92,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(22),
                   boxShadow: [
                     BoxShadow(
-                      color: TidyPalette.cyanGlow.withValues(alpha: 0.85),
-                      blurRadius: 18,
-                      spreadRadius: 4,
+                      color: TidyPalette.cyanGlow.withValues(alpha: 0.88),
+                      blurRadius: 20,
+                      spreadRadius: 5,
                     ),
                   ],
                 ),
               ),
 
-            // Royal-blue plastic organizer bin body
+            // 1. Back rim + hollow interior cavity of the 3D plastic storage basket
             Positioned(
-              top: 12,
-              left: 2,
-              right: 2,
+              top: 10,
+              left: 0,
+              right: 0,
               bottom: 6,
+              child: CustomPaint(
+                painter: _PlasticBasketBackPainter(completing: completing),
+              ),
+            ),
+
+            // 2. Collected items visibly peeking/tucking INSIDE the open basket mouth!
+            if (order.collectedItemIds.isNotEmpty)
+              Positioned(
+                top: 4,
+                left: 14,
+                right: 14,
+                height: 30,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  alignment: Alignment.bottomCenter,
+                  children: List.generate(
+                    math.min(3, order.collectedItemIds.length),
+                    (i) {
+                      final cid = order.collectedItemIds[
+                          order.collectedItemIds.length - 1 - i];
+                      final cDef = OfficeCatalog.items[cid];
+                      if (cDef == null) return const SizedBox.shrink();
+                      final dx = (i - 1) * 18.0;
+                      return Transform.translate(
+                        offset: Offset(dx, i == 0 ? 0 : 3),
+                        child: Transform.rotate(
+                          angle: (i - 1) * 0.16,
+                          child: Image.asset(
+                            cDef.assetPath,
+                            width: 28,
+                            height: 28,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+
+            // 3. Front 3D tapered plastic basket wall, glossy rolled lip, side handles & ribs
+            Positioned(
+              top: 10,
+              left: 0,
+              right: 0,
+              bottom: 6,
+              child: CustomPaint(
+                painter: _PlasticBasketFrontPainter(completing: completing),
+              ),
+            ),
+
+            // 4. Front recessed white rounded label plaque
+            Positioned(
+              top: 34,
+              left: 12,
+              right: 12,
+              bottom: 18,
               child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: completing
-                        ? const [Color(0xFF7BE8FF), Color(0xFF28A4FF)]
-                        : const [Color(0xFF3FA3FF), Color(0xFF1F7CE8), Color(0xFF1355B8)],
-                  ),
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(10),
-                    topRight: Radius.circular(10),
-                    bottomLeft: Radius.circular(14),
-                    bottomRight: Radius.circular(14),
-                  ),
-                  border: Border.all(color: const Color(0xFF0E3E8C), width: 2.2),
+                  color: const Color(0xFFF6FBFF),
+                  borderRadius: BorderRadius.circular(9),
+                  border: Border.all(color: const Color(0xFF7BBDF7), width: 1.5),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.24),
-                      offset: const Offset(0, 4),
-                      blurRadius: 6,
+                      color: const Color(0xFF0E3E8C).withValues(alpha: 0.25),
+                      offset: const Offset(0, 1.5),
+                      blurRadius: 1,
                     ),
                   ],
                 ),
-                child: Column(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Plastic bin top lip rim
-                    Container(
-                      height: 8,
-                      margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.28),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                    ),
-                    // Front recessed white label plaque
-                    Expanded(
-                      child: Container(
-                        margin: const EdgeInsets.fromLTRB(6, 1, 6, 12),
-                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF3F9FF),
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: const Color(0xFF8BC4FA), width: 1.4),
+                    if (sampleDef != null)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 3),
+                        child: Image.asset(
+                          sampleDef.assetPath,
+                          width: 22,
+                          height: 22,
+                          fit: BoxFit.contain,
                         ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            if (sampleDef != null)
-                              Padding(
-                                padding: const EdgeInsets.only(right: 3),
-                                child: Image.asset(
-                                  sampleDef.assetPath,
-                                  width: 24,
-                                  height: 24,
-                                  fit: BoxFit.contain,
-                                ),
-                              ),
-                            Expanded(
-                              child: Text(
-                                order.label,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: TidyTextStyles.display(
-                                  10.5,
-                                  color: const Color(0xFF183868),
-                                ),
-                              ),
-                            ),
-                          ],
+                      ),
+                    Expanded(
+                      child: Text(
+                        order.label,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: TidyTextStyles.display(
+                          10.2,
+                          color: const Color(0xFF153463),
                         ),
                       ),
                     ),
@@ -499,20 +521,20 @@ class _StorageBasketWidgetState extends State<StorageBasketWidget>
               ),
             ),
 
-            // Bottom counter pill ("2/5")
+            // 5. Bottom overlapping white count pill ("2/5")
             Positioned(
               bottom: 0,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFFDF7),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: const Color(0xFF124EA8), width: 1.8),
+                  color: const Color(0xFFFFFDF8),
+                  borderRadius: BorderRadius.circular(11),
+                  border: Border.all(color: const Color(0xFF0E3E8C), width: 2.0),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.16),
+                      color: Colors.black.withValues(alpha: 0.20),
                       offset: const Offset(0, 2),
-                      blurRadius: 2,
+                      blurRadius: 3,
                     ),
                   ],
                 ),
@@ -520,17 +542,17 @@ class _StorageBasketWidgetState extends State<StorageBasketWidget>
                   '${order.collectedCount}/${order.requiredCount}',
                   style: TidyTextStyles.display(
                     11.5,
-                    color: const Color(0xFF1E3254),
+                    color: const Color(0xFF1A2E52),
                   ),
                 ),
               ),
             ),
 
-            // Top-left amber-gold "Fill [clapperboard]" rewarded-ad button
+            // 6. Top-left amber-gold "Fill [clapperboard]" rewarded-ad button
             if (!completing && widget.onFillAdTap != null)
               Positioned(
                 top: 0,
-                left: 0,
+                left: -2,
                 child: RewardedActionTag(
                   label: 'Fill',
                   adFree: widget.adFree,
@@ -538,7 +560,7 @@ class _StorageBasketWidgetState extends State<StorageBasketWidget>
                 ),
               ),
 
-            // Green circular completion checkmark badge (exact Tidy Room FX!)
+            // 7. Green circular completion checkmark badge (exact Tidy Room FX!)
             if (completing)
               TweenAnimationBuilder<double>(
                 tween: Tween(begin: 0.2, end: 1.0),
@@ -546,8 +568,8 @@ class _StorageBasketWidgetState extends State<StorageBasketWidget>
                 curve: Curves.elasticOut,
                 builder: (context, val, child) => Transform.scale(scale: val, child: child),
                 child: Container(
-                  width: 40,
-                  height: 40,
+                  width: 42,
+                  height: 42,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: const LinearGradient(
@@ -558,13 +580,13 @@ class _StorageBasketWidgetState extends State<StorageBasketWidget>
                     border: Border.all(color: Colors.white, width: 3),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.25),
+                        color: Colors.black.withValues(alpha: 0.28),
                         blurRadius: 6,
                         offset: const Offset(0, 3),
                       ),
                     ],
                   ),
-                  child: const Icon(Icons.check_rounded, color: Colors.white, size: 26),
+                  child: const Icon(Icons.check_rounded, color: Colors.white, size: 28),
                 ),
               ),
           ],
@@ -577,62 +599,47 @@ class _StorageBasketWidgetState extends State<StorageBasketWidget>
     return GestureDetector(
       onTap: widget.onUnlockAdTap,
       child: SizedBox(
-        width: 100,
-        height: 92,
+        width: 108,
+        height: 100,
         child: Stack(
           clipBehavior: Clip.none,
           alignment: Alignment.center,
           children: [
             Positioned(
-              top: 12,
-              left: 2,
-              right: 2,
+              top: 10,
+              left: 0,
+              right: 0,
               bottom: 6,
+              child: CustomPaint(
+                painter: _LockedStorageCratePainter(),
+              ),
+            ),
+            // Metallic 3D padlock emblem on front of storage crate
+            Positioned(
+              top: 39,
               child: Container(
+                width: 34,
+                height: 34,
                 decoration: BoxDecoration(
+                  shape: BoxShape.circle,
                   gradient: const LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Color(0xFF8AA5C4), Color(0xFF6480A3), Color(0xFF4A6485)],
+                    colors: [Color(0xFFEAF3FF), Color(0xFFABC4E0)],
                   ),
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(10),
-                    topRight: Radius.circular(10),
-                    bottomLeft: Radius.circular(14),
-                    bottomRight: Radius.circular(14),
-                  ),
-                  border: Border.all(color: const Color(0xFF334966), width: 2.2),
+                  border: Border.all(color: const Color(0xFF2B4261), width: 2.0),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.22),
-                      offset: const Offset(0, 4),
-                      blurRadius: 6,
+                      offset: const Offset(0, 2),
+                      blurRadius: 3,
                     ),
                   ],
                 ),
-                child: Column(
-                  children: [
-                    // Closed lid top bar
-                    Container(
-                      height: 11,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFA7C1DE),
-                        borderRadius: BorderRadius.vertical(top: Radius.circular(7)),
-                        border: Border(
-                          bottom: BorderSide(color: Color(0xFF435E80), width: 1.6),
-                        ),
-                      ),
-                    ),
-                    const Expanded(
-                      child: Center(
-                        child: Icon(
-                          Icons.lock_rounded,
-                          color: Color(0xFFDCE9F7),
-                          size: 28,
-                        ),
-                      ),
-                    ),
-                  ],
+                child: const Icon(
+                  Icons.lock_rounded,
+                  color: Color(0xFF2B466B),
+                  size: 20,
                 ),
               ),
             ),
@@ -650,6 +657,266 @@ class _StorageBasketWidgetState extends State<StorageBasketWidget>
       ),
     );
   }
+}
+
+/// Paints the back rim and deep hollow 3D cavity of the open blue plastic storage basket.
+class _PlasticBasketBackPainter extends CustomPainter {
+  final bool completing;
+  _PlasticBasketBackPainter({required this.completing});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    // Soft drop shadow beneath basket base
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.10, h - 7, w * 0.80, 9),
+        const Radius.circular(6),
+      ),
+      Paint()..color = Colors.black.withValues(alpha: 0.22),
+    );
+
+    // Back top rim lip (gives genuine 3D open-mouth perspective!)
+    final backRim = RRect.fromRectAndRadius(
+      Rect.fromLTWH(2, 0, w - 4, 22),
+      const Radius.circular(9),
+    );
+    canvas.drawRRect(
+      backRim,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: completing
+              ? const [Color(0xFF9DF2FF), Color(0xFF2FA8FF)]
+              : const [Color(0xFF5CB8FF), Color(0xFF1F7CE8)],
+        ).createShader(Rect.fromLTWH(0, 0, w, 22)),
+    );
+    canvas.drawRRect(
+      backRim,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..color = const Color(0xFF0E397E),
+    );
+
+    // Dark recessed hollow interior cavity where collected items sit
+    final cavity = RRect.fromRectAndRadius(
+      Rect.fromLTWH(8, 5, w - 16, 16),
+      const Radius.circular(6),
+    );
+    canvas.drawRRect(
+      cavity,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF0B2B61), Color(0xFF134491)],
+        ).createShader(Rect.fromLTWH(8, 5, w - 16, 16)),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _PlasticBasketBackPainter old) =>
+      old.completing != completing;
+}
+
+/// Paints the 3D tapered front plastic basket body, rolled front lip, carry handle cutouts & ribs.
+class _PlasticBasketFrontPainter extends CustomPainter {
+  final bool completing;
+  _PlasticBasketFrontPainter({required this.completing});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    // Tapered trapezoid plastic basket body
+    final bodyPath = Path()
+      ..moveTo(4, 15)
+      ..lineTo(w - 4, 15)
+      ..lineTo(w - 11, h - 10)
+      ..quadraticBezierTo(w - 12, h - 2, w - 20, h - 2)
+      ..lineTo(20, h - 2)
+      ..quadraticBezierTo(12, h - 2, 11, h - 10)
+      ..close();
+
+    canvas.drawPath(
+      bodyPath,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: completing
+              ? const [Color(0xFF7BE8FF), Color(0xFF28A4FF), Color(0xFF1673D6)]
+              : const [Color(0xFF3FA4FF), Color(0xFF1F7CE8), Color(0xFF124EA8)],
+        ).createShader(Rect.fromLTWH(0, 14, w, h - 14)),
+    );
+
+    // Subtle plastic basket side grip handle cutouts & ribbed slots
+    final slotPaint = Paint()..color = const Color(0xFF0D3878).withValues(alpha: 0.55);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Rect.fromLTWH(7, 25, 4, 16), const Radius.circular(2)),
+      slotPaint,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Rect.fromLTWH(w - 11, 25, 4, 16), const Radius.circular(2)),
+      slotPaint,
+    );
+    // Lower ventilation slots
+    for (int i = 0; i < 4; i++) {
+      final sx = 22.0 + i * 17.0;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromLTWH(sx, h - 13, 11, 4), const Radius.circular(2)),
+        slotPaint,
+      );
+    }
+
+    // Crisp cartoon outline on basket body
+    canvas.drawPath(
+      bodyPath,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..strokeJoin = StrokeJoin.round
+        ..color = const Color(0xFF0E397E),
+    );
+
+    // Thick rolled glossy front lip rim
+    final frontLip = RRect.fromRectAndRadius(
+      Rect.fromLTWH(1, 12, w - 2, 10),
+      const Radius.circular(5),
+    );
+    canvas.drawRRect(
+      frontLip,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: completing
+              ? const [Color(0xFFC2F7FF), Color(0xFF54C6FF)]
+              : const [Color(0xFF72C5FF), Color(0xFF2C8CF2)],
+        ).createShader(Rect.fromLTWH(1, 12, w - 2, 10)),
+    );
+    // Specular shine highlight along top rim
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Rect.fromLTWH(8, 13.5, w - 16, 3), const Radius.circular(2)),
+      Paint()..color = Colors.white.withValues(alpha: 0.45),
+    );
+    canvas.drawRRect(
+      frontLip,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2
+        ..color = const Color(0xFF0E397E),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _PlasticBasketFrontPainter old) =>
+      old.completing != completing;
+}
+
+/// Paints the 3D steel-blue lidded plastic storage chest (locked 3rd basket in Tidy Room!).
+class _LockedStorageCratePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    // Shadow
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.10, h - 7, w * 0.80, 9),
+        const Radius.circular(6),
+      ),
+      Paint()..color = Colors.black.withValues(alpha: 0.22),
+    );
+
+    // Tapered steel-blue crate body
+    final body = Path()
+      ..moveTo(5, 22)
+      ..lineTo(w - 5, 22)
+      ..lineTo(w - 11, h - 10)
+      ..quadraticBezierTo(w - 12, h - 2, w - 20, h - 2)
+      ..lineTo(20, h - 2)
+      ..quadraticBezierTo(12, h - 2, 11, h - 10)
+      ..close();
+    canvas.drawPath(
+      body,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF8AA4C2), Color(0xFF617D9E), Color(0xFF47607E)],
+        ).createShader(Rect.fromLTWH(0, 20, w, h - 20)),
+    );
+    canvas.drawPath(
+      body,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..color = const Color(0xFF2B4261),
+    );
+
+    // 3D bevelled overhanging plastic lid
+    final lidTop = Path()
+      ..moveTo(7, 4)
+      ..lineTo(w - 7, 4)
+      ..lineTo(w - 1, 14)
+      ..lineTo(1, 14)
+      ..close();
+    canvas.drawPath(
+      lidTop,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFC0D6ED), Color(0xFF9AB7D6)],
+        ).createShader(Rect.fromLTWH(0, 4, w, 12)),
+    );
+    canvas.drawPath(
+      lidTop,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2
+        ..strokeJoin = StrokeJoin.round
+        ..color = const Color(0xFF2B4261),
+    );
+
+    final lidEdge = RRect.fromRectAndRadius(
+      Rect.fromLTWH(1, 13, w - 2, 10),
+      const Radius.circular(4),
+    );
+    canvas.drawRRect(
+      lidEdge,
+      Paint()..color = const Color(0xFF7D99BA),
+    );
+    canvas.drawRRect(
+      lidEdge,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2
+        ..color = const Color(0xFF2B4261),
+    );
+
+    // Side plastic snap clasps
+    final claspPaint = Paint()..color = const Color(0xFFB5CDE6);
+    final claspStroke = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..color = const Color(0xFF2B4261);
+    for (final cx in [10.0, w - 18.0]) {
+      final r = RRect.fromRectAndRadius(Rect.fromLTWH(cx, 18, 8, 12), const Radius.circular(3));
+      canvas.drawRRect(r, claspPaint);
+      canvas.drawRRect(r, claspStroke);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LockedStorageCratePainter old) => false;
 }
 
 /// Authentic Tidy Room 7-slot Holding Tray (5 active warm-beige slots + 2 ad-locked slots).

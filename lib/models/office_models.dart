@@ -57,6 +57,7 @@ class BasketOrder {
   final String sampleItemId;
   final int requiredCount;
   int collectedCount;
+  final List<String> collectedItemIds;
   bool isCompleting;
   bool isCompleted;
 
@@ -67,9 +68,10 @@ class BasketOrder {
     required this.sampleItemId,
     required this.requiredCount,
     this.collectedCount = 0,
+    List<String>? collectedItemIds,
     this.isCompleting = false,
     this.isCompleted = false,
-  });
+  }) : collectedItemIds = collectedItemIds ?? <String>[];
 
   bool get isFull => collectedCount >= requiredCount;
 }

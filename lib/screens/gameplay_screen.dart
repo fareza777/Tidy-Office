@@ -437,6 +437,7 @@ class _GameplayScreenState extends State<GameplayScreen>
     if (basket == null || basket.id != anim.basketId) return;
 
     basket.collectedCount++;
+    basket.collectedItemIds.add(item.itemId);
     _basketBounceNonces[bIdx]++;
     widget.appState.audio.playBasketLand();
     _spawnCelebrationBurst(anim.endGlobal, count: 9, spread: 95);
@@ -965,31 +966,31 @@ class _GameplayScreenState extends State<GameplayScreen>
         key: _stackRootKey,
         fit: StackFit.expand,
         children: [
-          // 1. Zoomable & Pannable 2.5D Isometric Office Canvas
+          // 1. FULL-BLEED Edge-to-Edge Zoomable & Pannable Corporate Office Canvas
           InteractiveViewer(
             transformationController: _viewController,
             minScale: 1.0,
-            maxScale: 2.35,
-            boundaryMargin: const EdgeInsets.all(60),
-            child: Center(
-              child: AspectRatio(
-                aspectRatio: 9 / 16,
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final cw = constraints.maxWidth;
-                    final ch = constraints.maxHeight;
-                    final itemBasePx = cw * 0.145;
+            maxScale: 2.5,
+            boundaryMargin: const EdgeInsets.all(50),
+            child: SizedBox.expand(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final cw = constraints.maxWidth;
+                  final ch = constraints.maxHeight;
+                  // Calibrated real-world office proportion base (tiny mug ~33px, laptop ~58px)
+                  final itemBasePx = cw * 0.135;
 
-                    return Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        // Clean Isometric Illustrated Office Background
-                        Positioned.fill(
-                          child: Image.asset(
-                            _level.roomAsset,
-                            fit: BoxFit.cover,
-                          ),
+                  return Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      // Full-Bleed Corporate Office Interior (100% wall-to-wall, ZERO cream border!)
+                      Positioned.fill(
+                        child: Image.asset(
+                          _level.roomAsset,
+                          fit: BoxFit.cover,
+                          alignment: Alignment.center,
                         ),
+                      ),
 
                         // Subtle theme lighting tint (Night Shift / Warm Sunset)
                         if (palette.overlayTint.a > 0)
@@ -1061,12 +1062,11 @@ class _GameplayScreenState extends State<GameplayScreen>
                                 ),
                               ),
                             ),
-                          );
-                        }),
-                      ],
-                    );
-                  },
-                ),
+                        );
+                      }),
+                    ],
+                  );
+                },
               ),
             ),
           ),
